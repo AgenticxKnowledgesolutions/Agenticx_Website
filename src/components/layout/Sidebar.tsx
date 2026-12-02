@@ -26,8 +26,8 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
     <>
       {/* Mobile Overlay */}
       {isOpen && (
-        <div 
-          className="admin-sidebar-overlay" 
+        <div
+          className="admin-sidebar-overlay"
           onClick={onClose}
         />
       )}
@@ -42,9 +42,9 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
         </div>
 
         <nav className="admin-nav">
-          <NavLink 
-            to="/admin/dashboard" 
-            onClick={onClose} 
+          <NavLink
+            to="/admin/dashboard"
+            onClick={onClose}
             className={({ isActive }) => isActive ? "admin-nav-link active" : "admin-nav-link"}
             onMouseEnter={() => import('@/components/features/admin/Dashboard')}
           >
@@ -60,18 +60,18 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
               <span className={`material-symbols-outlined chevron ${isCoursesOpen ? 'rotated' : ''}`}>expand_more</span>
             </button>
             <div className={`admin-submenu ${isCoursesOpen ? 'open' : ''}`}>
-              <NavLink 
-                to="/admin/courses" 
-                onClick={onClose} 
-                end 
+              <NavLink
+                to="/admin/courses"
+                onClick={onClose}
+                end
                 className={({ isActive }) => isActive ? "admin-sub-link active" : "admin-sub-link"}
                 onMouseEnter={() => import('@/components/features/admin/courses/CourseList')}
               >
                 View Courses
               </NavLink>
-              <NavLink 
-                to="/admin/courses/add" 
-                onClick={onClose} 
+              <NavLink
+                to="/admin/courses/add"
+                onClick={onClose}
                 className={({ isActive }) => isActive ? "admin-sub-link active" : "admin-sub-link"}
                 onMouseEnter={() => import('@/components/features/admin/courses/CourseAdd')}
               >
@@ -89,26 +89,26 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
               <span className={`material-symbols-outlined chevron ${isJobsOpen ? 'rotated' : ''}`}>expand_more</span>
             </button>
             <div className={`admin-submenu ${isJobsOpen ? 'open' : ''}`}>
-              <NavLink 
-                to="/admin/jobs" 
-                onClick={onClose} 
-                end 
+              <NavLink
+                to="/admin/jobs"
+                onClick={onClose}
+                end
                 className={({ isActive }) => isActive ? "admin-sub-link active" : "admin-sub-link"}
                 onMouseEnter={() => import('@/components/features/admin/jobs/JobList')}
               >
                 View Jobs
               </NavLink>
-              <NavLink 
-                to="/admin/jobs/add" 
-                onClick={onClose} 
+              <NavLink
+                to="/admin/jobs/add"
+                onClick={onClose}
                 className={({ isActive }) => isActive ? "admin-sub-link active" : "admin-sub-link"}
                 onMouseEnter={() => import('@/components/features/admin/jobs/JobAdd')}
               >
                 Add Job
               </NavLink>
-              <NavLink 
-                to="/admin/jobs/applications" 
-                onClick={onClose} 
+              <NavLink
+                to="/admin/jobs/applications"
+                onClick={onClose}
                 className={({ isActive }) => isActive ? "admin-sub-link active" : "admin-sub-link"}
                 onMouseEnter={() => import('@/components/features/admin/jobs/ApplicationsAdmin')}
               >
@@ -126,18 +126,18 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
               <span className={`material-symbols-outlined chevron ${isActivitiesOpen ? 'rotated' : ''}`}>expand_more</span>
             </button>
             <div className={`admin-submenu ${isActivitiesOpen ? 'open' : ''}`}>
-              <NavLink 
-                to="/admin/activities" 
-                onClick={onClose} 
-                end 
+              <NavLink
+                to="/admin/activities"
+                onClick={onClose}
+                end
                 className={({ isActive }) => isActive ? "admin-sub-link active" : "admin-sub-link"}
                 onMouseEnter={() => import('@/components/features/admin/activities/ActivityList')}
               >
                 View Activities
               </NavLink>
-              <NavLink 
-                to="/admin/activities/add" 
-                onClick={onClose} 
+              <NavLink
+                to="/admin/activities/add"
+                onClick={onClose}
                 className={({ isActive }) => isActive ? "admin-sub-link active" : "admin-sub-link"}
                 onMouseEnter={() => import('@/components/features/admin/activities/ActivityAdd')}
               >
@@ -155,18 +155,18 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
               <span className={`material-symbols-outlined chevron ${isReviewsOpen ? 'rotated' : ''}`}>expand_more</span>
             </button>
             <div className={`admin-submenu ${isReviewsOpen ? 'open' : ''}`}>
-              <NavLink 
-                to="/admin/reviews" 
-                onClick={onClose} 
-                end 
+              <NavLink
+                to="/admin/reviews"
+                onClick={onClose}
+                end
                 className={({ isActive }) => isActive ? "admin-sub-link active" : "admin-sub-link"}
                 onMouseEnter={() => import('@/components/features/admin/reviews/ReviewList')}
               >
                 View Reviews
               </NavLink>
-              <NavLink 
-                to="/admin/reviews/add" 
-                onClick={onClose} 
+              <NavLink
+                to="/admin/reviews/add"
+                onClick={onClose}
                 className={({ isActive }) => isActive ? "admin-sub-link active" : "admin-sub-link"}
                 onMouseEnter={() => import('@/components/features/admin/reviews/ReviewAdd')}
               >
@@ -184,18 +184,18 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
               <span className={`material-symbols-outlined chevron ${isCollaboratorsOpen ? 'rotated' : ''}`}>expand_more</span>
             </button>
             <div className={`admin-submenu ${isCollaboratorsOpen ? 'open' : ''}`}>
-              <NavLink 
-                to="/admin/collaborators" 
-                onClick={onClose} 
-                end 
+              <NavLink
+                to="/admin/collaborators"
+                onClick={onClose}
+                end
                 className={({ isActive }) => isActive ? "admin-sub-link active" : "admin-sub-link"}
                 onMouseEnter={() => import('@/components/features/admin/collaborators/CollaboratorList')}
               >
                 View Collaborators
               </NavLink>
-              <NavLink 
-                to="/admin/collaborators/add" 
-                onClick={onClose} 
+              <NavLink
+                to="/admin/collaborators/add"
+                onClick={onClose}
                 className={({ isActive }) => isActive ? "admin-sub-link active" : "admin-sub-link"}
                 onMouseEnter={() => import('@/components/features/admin/collaborators/CollaboratorAdd')}
               >
@@ -213,18 +213,18 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
               <span className={`material-symbols-outlined chevron ${isPlacedStudentsOpen ? 'rotated' : ''}`}>expand_more</span>
             </button>
             <div className={`admin-submenu ${isPlacedStudentsOpen ? 'open' : ''}`}>
-              <NavLink 
-                to="/admin/placed-students" 
-                onClick={onClose} 
-                end 
+              <NavLink
+                to="/admin/placed-students"
+                onClick={onClose}
+                end
                 className={({ isActive }) => isActive ? "admin-sub-link active" : "admin-sub-link"}
                 onMouseEnter={() => import('@/components/features/admin/placedStudents/PlacedStudentList')}
               >
                 View Placed Students
               </NavLink>
-              <NavLink 
-                to="/admin/placed-students/add" 
-                onClick={onClose} 
+              <NavLink
+                to="/admin/placed-students/add"
+                onClick={onClose}
                 className={({ isActive }) => isActive ? "admin-sub-link active" : "admin-sub-link"}
                 onMouseEnter={() => import('@/components/features/admin/placedStudents/PlacedStudentAdd')}
               >
@@ -233,54 +233,64 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
             </div>
           </div>
 
-          <NavLink 
-            to="/admin/leads" 
-            onClick={onClose} 
+          <a
+            href="https://agenticx-poster.onrender.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onClose}
+            className="admin-nav-link"
+          >
+            <span className="material-symbols-outlined">add_photo_alternate</span> Create Poster
+          </a>
+
+          <NavLink
+            to="/admin/leads"
+            onClick={onClose}
             className={({ isActive }) => isActive ? "admin-nav-link active" : "admin-nav-link"}
             onMouseEnter={() => import('@/components/features/admin/LeadsAdmin')}
           >
             <span className="material-symbols-outlined">leaderboard</span> Leads
           </NavLink>
 
-          <NavLink 
-            to="/admin/candidates" 
-            onClick={onClose} 
+          <NavLink
+            to="/admin/candidates"
+            onClick={onClose}
             className={({ isActive }) => isActive ? "admin-nav-link active" : "admin-nav-link"}
             onMouseEnter={() => import('@/components/features/admin/candidates/CandidatesAdmin')}
           >
             <span className="material-symbols-outlined">assignment_ind</span> Candidates
           </NavLink>
 
-          <NavLink 
-            to="/admin/certificates" 
-            onClick={onClose} 
+          <NavLink
+            to="/admin/certificates"
+            onClick={onClose}
             className={({ isActive }) => isActive ? "admin-nav-link active" : "admin-nav-link"}
             onMouseEnter={() => import('@/components/features/admin/certificates/CertificatesCategoryPage')}
           >
             <span className="material-symbols-outlined">workspace_premium</span> Certificates
           </NavLink>
 
-          <NavLink 
-            to="/admin/trash" 
-            onClick={onClose} 
+          <NavLink
+            to="/admin/trash"
+            onClick={onClose}
             className={({ isActive }) => isActive ? "admin-nav-link active" : "admin-nav-link"}
             onMouseEnter={() => import('@/components/features/admin/trash/TrashAdmin')}
           >
             <span className="material-symbols-outlined">delete</span> Trash
           </NavLink>
-          
-          <NavLink 
-            to="/admin/profile" 
-            onClick={onClose} 
+
+          <NavLink
+            to="/admin/profile"
+            onClick={onClose}
             className={({ isActive }) => isActive ? "admin-nav-link active" : "admin-nav-link"}
             onMouseEnter={() => import('@/components/features/admin/AdminProfile')}
           >
             <span className="material-symbols-outlined">person</span> Admin Profile
           </NavLink>
 
-          <NavLink 
-            to="/admin/settings" 
-            onClick={onClose} 
+          <NavLink
+            to="/admin/settings"
+            onClick={onClose}
             className={({ isActive }) => isActive ? "admin-nav-link active" : "admin-nav-link"}
             onMouseEnter={() => import('@/components/features/admin/settings/CompanySettingsAdmin')}
           >
