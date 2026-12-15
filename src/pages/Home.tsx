@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import { useNavigate } from 'react-router-dom'
 import HeroSection from '@/components/features/home/HeroSection'
 import StatsSection from '@/components/features/home/StatsSection'
 import OfferingsBento from '@/components/features/home/OfferingsBento'
@@ -15,6 +16,7 @@ import SEO from '@/components/seo/SEO'
 import Partners from '@/components/features/home/Partners'
 
 export default function Home() {
+  const navigate = useNavigate();
   const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
 
   const popularCoursesRef = useRef<HTMLDivElement | null>(null);
@@ -55,7 +57,7 @@ export default function Home() {
         description="AgenticX Knowledge Solutions offers industry-ready AI, Data Science, Full Stack, and Cyber Security courses with placement support in Kollam, Kerala."
         keywords="AI course Kollam, Data analytics Kerala, Python full stack course, Cyber security training"
       />
-      <HeroSection onOpenDemo={() => setIsDemoModalOpen(true)} />
+      <HeroSection onOpenDemo={() => navigate('/book-demo')} />
       <StatsSection />
       <OfferingsBento />
 
@@ -69,7 +71,7 @@ export default function Home() {
       <LiveActivities />
       <CollaboratorsSection />
       <PlacedStudentsSection />
-      <CtaSection onOpenDemo={() => setIsDemoModalOpen(true)} />
+      <CtaSection onOpenDemo={() => navigate('/book-demo')} />
 
       
       <DemoModal 

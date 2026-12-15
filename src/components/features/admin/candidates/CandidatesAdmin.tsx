@@ -574,7 +574,7 @@ export default function CandidatesAdmin() {
         trainer_name: programForm.trainerName || null,
         course_start_date: programForm.courseStartDate ? new Date(programForm.courseStartDate).toISOString() : null,
         completed_at: programForm.completedAt ? new Date(programForm.completedAt).toISOString() : null,
-        course_duration: programForm.courseDuration || null,
+        course_duration: programForm.programType === "Webinar" ? "" : (programForm.courseDuration ?? ""),
         mode_of_learning: programForm.modeOfLearning || null,
         training_location: programForm.trainingLocation || null,
         programme_domain: programForm.programmeDomain || null,
@@ -991,7 +991,7 @@ export default function CandidatesAdmin() {
         alert("Program Type is required before marking status as Completed.");
         return;
       }
-      if (programTypeVal !== "Faculty Development Programme" && !performanceVal) {
+      if (!["Faculty Development Programme", "Webinar", "Workshop"].includes(programTypeVal) && !performanceVal) {
         alert("Performance is required before marking status as Completed.");
         return;
       }
@@ -2313,6 +2313,7 @@ export default function CandidatesAdmin() {
                               <option value="Course">Course</option>
                               <option value="Internship">Internship</option>
                               <option value="Workshop">Workshop</option>
+                              <option value="Webinar">Webinar</option>
                               <option value="Faculty Development Programme">Faculty Development Programme (FDP)</option>
                               <option value="Bootcamp">Bootcamp</option>
                               <option value="Certification">Certification</option>
@@ -2321,7 +2322,9 @@ export default function CandidatesAdmin() {
                           </div>
                           <div>
                             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "4px" }}>
-                              <label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600" }}>Course Applied</label>
+                              <label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600" }}>
+                                {programForm.programType === "Webinar" ? "Webinar Title" : "Course Applied"}
+                              </label>
                               <button
                                 type="button"
                                 onClick={() => setIsCustomCourseInProgram(!isCustomCourseInProgram)}
@@ -2362,11 +2365,36 @@ export default function CandidatesAdmin() {
                               </select>
                             )}
                           </div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Batch Name</label><input type="text" placeholder="e.g. Batch #2026-A" value={programForm.batchName} onChange={e => setProgramForm({ ...programForm, batchName: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Trainer Name</label><input type="text" value={programForm.trainerName} onChange={e => setProgramForm({ ...programForm, trainerName: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Joining / Start Date</label><input type="date" value={programForm.courseStartDate} onChange={e => setProgramForm({ ...programForm, courseStartDate: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Completion Date</label><input type="date" value={programForm.completedAt} onChange={e => setProgramForm({ ...programForm, completedAt: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Duration</label><input type="text" placeholder="e.g. 3 Months, 5 Hours" value={programForm.courseDuration} onChange={e => setProgramForm({ ...programForm, courseDuration: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
+                          {programForm.programType !== "Webinar" && (
+                            <>
+                              <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Batch Name</label><input type="text" placeholder="e.g. Batch #2026-A" value={programForm.batchName} onChange={e => setProgramForm({ ...programForm, batchName: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
+                              <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Trainer Name</label><input type="text" value={programForm.trainerName} onChange={e => setProgramForm({ ...programForm, trainerName: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
+                            </>
+                          )}
+                          <div>
+                            <label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>
+                              {programForm.programType === "Webinar" ? "Webinar Date" : "Joining / Start Date"}
+                            </label>
+                            <input
+                              type="date"
+                              value={programForm.courseStartDate}
+                              onChange={e => {
+                                const val = e.target.value;
+                                setProgramForm({
+                                  ...programForm,
+                                  courseStartDate: val,
+                                  ...(programForm.programType === "Webinar" ? { completedAt: val } : {})
+                                });
+                              }}
+                              style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }}
+                            />
+                          </div>
+                          {programForm.programType !== "Webinar" && (
+                            <>
+                              <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Completion Date</label><input type="date" value={programForm.completedAt} onChange={e => setProgramForm({ ...programForm, completedAt: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
+                              <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Duration</label><input type="text" placeholder="e.g. 3 Months, 5 Hours" value={programForm.courseDuration} onChange={e => setProgramForm({ ...programForm, courseDuration: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
+                            </>
+                          )}
                           <div>
                             <label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Mode of Learning</label>
                             <select value={programForm.modeOfLearning} onChange={e => setProgramForm({ ...programForm, modeOfLearning: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }}>
@@ -2542,29 +2570,31 @@ export default function CandidatesAdmin() {
                               </select>
                             </div>
 
-                            <div>
-                              <label style={{ fontSize: "12px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Performance Grade</label>
-                              <select
-                                value={performanceVal}
-                                onChange={(e) => setPerformanceVal(e.target.value)}
-                                style={{
-                                  ...styles.selectInput,
-                                  width: "100%",
-                                  boxSizing: "border-box",
-                                  padding: "8px 12px",
-                                  background: "#1e293b",
-                                  border: "1px solid rgba(255,255,255,0.1)",
-                                  borderRadius: "6px",
-                                  color: "#fff"
-                                }}
-                              >
-                                <option value="">Select Performance...</option>
-                                <option value="Excellent">Excellent</option>
-                                <option value="Good">Good</option>
-                                <option value="Average">Average</option>
-                                <option value="Satisfactory">Satisfactory</option>
-                              </select>
-                            </div>
+                            {!["Webinar", "Workshop"].includes(programTypeVal) && (
+                              <div>
+                                <label style={{ fontSize: "12px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Performance Grade</label>
+                                <select
+                                  value={performanceVal}
+                                  onChange={(e) => setPerformanceVal(e.target.value)}
+                                  style={{
+                                    ...styles.selectInput,
+                                    width: "100%",
+                                    boxSizing: "border-box",
+                                    padding: "8px 12px",
+                                    background: "#1e293b",
+                                    border: "1px solid rgba(255,255,255,0.1)",
+                                    borderRadius: "6px",
+                                    color: "#fff"
+                                  }}
+                                >
+                                  <option value="">Select Performance...</option>
+                                  <option value="Excellent">Excellent</option>
+                                  <option value="Good">Good</option>
+                                  <option value="Average">Average</option>
+                                  <option value="Satisfactory">Satisfactory</option>
+                                </select>
+                              </div>
+                            )}
 
                             {(() => {
                               const getDbPerformance = (p?: string) => {
