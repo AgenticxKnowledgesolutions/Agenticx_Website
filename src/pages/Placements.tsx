@@ -15,7 +15,7 @@ export default function Placements() {
   }, []);
 
   return (
-    <div style={{ paddingTop: '80px', background: '#f8fafc' }}>
+    <div className="placements-page" style={{ paddingTop: '80px', background: '#f8fafc' }}>
       <SEO
         title="Placements & Placed Students | AgenticX Knowledge Solutions"
         description="Explore our placed students and career outcomes at AgenticX Knowledge Solutions. See where our learners are building successful tech careers."

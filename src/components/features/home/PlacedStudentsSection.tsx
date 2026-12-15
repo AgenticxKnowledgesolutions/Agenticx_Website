@@ -4,11 +4,14 @@ import type { PlacedStudent } from '@/types/placedStudent';
 import { PlacedStudentCardSkeleton } from '@/components/ui/Skeletons';
 import './PlacedStudentsSection.css';
 
-function PlacedStudentCard({ student }: { student: PlacedStudent }) {
+function PlacedStudentCard({ student, index }: { student: PlacedStudent; index: number }) {
   const [imgError, setImgError] = useState(false);
 
   return (
-    <div className="placed-student-card">
+    <div
+      className="placed-student-card"
+      style={{ '--card-index': index } as React.CSSProperties}
+    >
       <div className="placed-student-photo-wrapper">
         {imgError || !student.photo ? (
           <div className="placed-student-photo-fallback">
@@ -100,10 +103,11 @@ export default function PlacedStudentsSection({ showEmptyState = false }: { show
               ? Array.from({ length: 4 }).map((_, i) => (
                   <PlacedStudentCardSkeleton key={i} />
                 ))
-              : students.map((student) => (
+              : students.map((student, index) => (
                   <PlacedStudentCard
                     key={student.id}
                     student={student}
+                    index={index}
                   />
                 ))}
           </div>
