@@ -12,24 +12,43 @@ function PlacedStudentCard({ student, index }: { student: PlacedStudent; index: 
       className="placed-student-card"
       style={{ '--card-index': index } as React.CSSProperties}
     >
-      <div className="placed-student-photo-wrapper">
-        {imgError || !student.photo ? (
-          <div className="placed-student-photo-fallback">
-            <span className="material-symbols-outlined fallback-person-icon">person</span>
-          </div>
-        ) : (
-          <img
-            src={student.photo}
-            alt={student.name}
-            className="placed-student-photo"
-            loading="lazy"
-            onError={() => setImgError(true)}
-          />
-        )}
+      <div className="placed-card-banner">
+        <span className="placed-status-pill">
+          <span className="placed-status-dot" />
+          Placed
+        </span>
       </div>
-      <div className="placed-student-name">{student.name}</div>
-      <div className="placed-student-company">{student.companyName}</div>
-      <div className="placed-student-role">{student.role}</div>
+
+      <div className="placed-student-avatar-container">
+        <div className="placed-student-photo-wrapper">
+          {imgError || !student.photo ? (
+            <div className="placed-student-photo-fallback">
+              <span className="material-symbols-outlined fallback-person-icon">person</span>
+            </div>
+          ) : (
+            <img
+              src={student.photo}
+              alt={student.name}
+              className="placed-student-photo"
+              loading="lazy"
+              onError={() => setImgError(true)}
+            />
+          )}
+        </div>
+        <span className="placed-verified-badge" title="Verified Placement" aria-hidden="true">
+          <span className="material-symbols-outlined">verified</span>
+        </span>
+      </div>
+
+      <div className="placed-student-body">
+        <div className="placed-student-name">{student.name}</div>
+        <div className="placed-student-role">{student.role}</div>
+        <div className="placed-card-divider" />
+        <div className="placed-student-company">
+          <span className="material-symbols-outlined placed-company-icon">apartment</span>
+          <span>{student.companyName}</span>
+        </div>
+      </div>
     </div>
   );
 }
