@@ -82,6 +82,10 @@ export default function Header() {
             Services
           </NavLink>
 
+          <NavLink to="/placements" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
+            Placements
+          </NavLink>
+
           <NavLink to="/about" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>
             About
           </NavLink>
@@ -169,6 +173,7 @@ export default function Header() {
           <NavLink to="/courses" onClick={closeMobile}>Courses</NavLink>
           <NavLink to="/products" onClick={closeMobile}>Products</NavLink>
           <NavLink to="/services" onClick={closeMobile}>Services</NavLink>
+          <NavLink to="/placements" onClick={closeMobile}>Placements</NavLink>
           <NavLink to="/about" onClick={closeMobile}>About</NavLink>
         </nav>
 

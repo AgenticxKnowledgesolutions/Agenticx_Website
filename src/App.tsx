@@ -20,6 +20,7 @@ const BookDemo = lazy(() => import('./pages/contact/BookDemo'))
 const CurriculumPage = lazy(() => import('./pages/CurriculumPage'))
 const Products = lazy(() => import('./pages/Products/ProductsPage'))
 const Careers = lazy(() => import('./pages/Careers'))
+const Placements = lazy(() => import('./pages/Placements'))
 
 // Lazy Admin Imports
 const Login = lazy(() => import('./components/features/admin/Login'))
@@ -121,6 +122,7 @@ function App() {
             <Route path="curriculum" element={<ErrorBoundary><Suspense fallback={<PageSkeleton />}><CurriculumPage /></Suspense></ErrorBoundary>} />
             <Route path="products" element={<ErrorBoundary><Suspense fallback={<PageSkeleton />}><Products /></Suspense></ErrorBoundary>} />
             <Route path="careers" element={<ErrorBoundary><Suspense fallback={<PageSkeleton />}><Careers /></Suspense></ErrorBoundary>} />
+            <Route path="placements" element={<ErrorBoundary><Suspense fallback={<PageSkeleton />}><Placements /></Suspense></ErrorBoundary>} />
           </Route>
 
           {/* Admin Login */}

@@ -31,7 +31,7 @@ function PlacedStudentCard({ student }: { student: PlacedStudent }) {
   );
 }
 
-export default function PlacedStudentsSection() {
+export default function PlacedStudentsSection({ showEmptyState = false }: { showEmptyState?: boolean } = {}) {
   const [students, setStudents] = useState<PlacedStudent[]>([]);
   const [loading, setLoading] = useState(true);
   const gridRef = useRef<HTMLDivElement>(null);
@@ -75,8 +75,8 @@ export default function PlacedStudentsSection() {
     return () => observer.disconnect();
   }, [loading, students]);
 
-  // Hide the section completely if not loading and no active placement records exist
-  if (!loading && students.length === 0) {
+  // Hide the section completely on Home if not loading and no active placement records exist
+  if (!loading && students.length === 0 && !showEmptyState) {
     return null;
   }
 
@@ -90,18 +90,24 @@ export default function PlacedStudentsSection() {
           </p>
         </div>
 
-        <div className="placed-students-grid" ref={gridRef}>
-          {loading
-            ? Array.from({ length: 4 }).map((_, i) => (
-                <PlacedStudentCardSkeleton key={i} />
-              ))
-            : students.map((student) => (
-                <PlacedStudentCard
-                  key={student.id}
-                  student={student}
-                />
-              ))}
-        </div>
+        {!loading && students.length === 0 ? (
+          <p style={{ textAlign: 'center', color: '#64748b', padding: '40px 0' }}>
+            Placement records will be updated soon.
+          </p>
+        ) : (
+          <div className="placed-students-grid" ref={gridRef}>
+            {loading
+              ? Array.from({ length: 4 }).map((_, i) => (
+                  <PlacedStudentCardSkeleton key={i} />
+                ))
+              : students.map((student) => (
+                  <PlacedStudentCard
+                    key={student.id}
+                    student={student}
+                  />
+                ))}
+          </div>
+        )}
       </div>
     </section>
   );
