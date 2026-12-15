@@ -1,3 +1,14 @@
+.demo-page-wrapper {
+  min-height: calc(100vh - 80px);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 20px 80px;
+  background: radial-gradient(circle at top right, rgba(0, 82, 254, 0.12), transparent 45%),
+              linear-gradient(135deg, #001233 0%, #001943 50%, #022b6b 100%);
+}
+
 .demo-modal-overlay {
   position: fixed;
   top: 0;

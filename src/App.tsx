@@ -16,6 +16,7 @@ const CourseDetail = lazy(() => import('./pages/CourseDetail'))
 const Services = lazy(() => import('./pages/Services'))
 const About = lazy(() => import('./pages/About'))
 const Contact = lazy(() => import('./pages/contact/Contact'))
+const BookDemo = lazy(() => import('./pages/contact/BookDemo'))
 const CurriculumPage = lazy(() => import('./pages/CurriculumPage'))
 const Products = lazy(() => import('./pages/Products/ProductsPage'))
 const Careers = lazy(() => import('./pages/Careers'))
@@ -114,6 +115,8 @@ function App() {
             <Route path="services" element={<ErrorBoundary><Suspense fallback={<PageSkeleton />}><Services /></Suspense></ErrorBoundary>} />
             <Route path="about" element={<ErrorBoundary><Suspense fallback={<PageSkeleton />}><About /></Suspense></ErrorBoundary>} />
             <Route path="contact" element={<ErrorBoundary><Suspense fallback={<PageSkeleton />}><Contact /></Suspense></ErrorBoundary>} />
+            <Route path="book-demo" element={<ErrorBoundary><Suspense fallback={<PageSkeleton />}><BookDemo /></Suspense></ErrorBoundary>} />
+            <Route path="demo" element={<Navigate to="/book-demo" replace />} />
             <Route path="apply" element={<ErrorBoundary><Suspense fallback={<PageSkeleton />}><CandidateApply /></Suspense></ErrorBoundary>} />
             <Route path="curriculum" element={<ErrorBoundary><Suspense fallback={<PageSkeleton />}><CurriculumPage /></Suspense></ErrorBoundary>} />
             <Route path="products" element={<ErrorBoundary><Suspense fallback={<PageSkeleton />}><Products /></Suspense></ErrorBoundary>} />
