@@ -33,6 +33,7 @@ export interface Candidate {
   courseApplied?: string;
   modeOfLearning?: string;
   collegeName?: string;
+  collegeAddress?: string;
   dateOfBirth?: string;
   gender?: string;
   referenceDetails?: string;
@@ -182,6 +183,7 @@ const mapCandidate = (c: any): Candidate => {
     courseApplied: c.course_applied || undefined,
     modeOfLearning: c.mode_of_learning || undefined,
     collegeName: c.college_name || undefined,
+    collegeAddress: c.college_address || undefined,
     dateOfBirth: c.date_of_birth || undefined,
     gender: c.gender || undefined,
     referenceDetails: c.reference_details || undefined,
@@ -328,6 +330,7 @@ export const applyCandidate = async (
     course_applied: candidateData.courseApplied || null,
     mode_of_learning: candidateData.modeOfLearning || null,
     college_name: candidateData.collegeName || null,
+    college_address: candidateData.collegeAddress || null,
     date_of_birth: candidateData.dateOfBirth || null,
     gender: candidateData.gender || null,
     reference_details: candidateData.referenceDetails || null,
@@ -593,8 +596,39 @@ export const updateCandidatePersonalInfo = async (id: string, data: any): Promis
 };
 
 export const updateCandidateAcademicInfo = async (id: string, data: any): Promise<Candidate> => {
-  const res = await api.put(`/candidates/${id}/academic-info`, data);
+  const payload = {
+    ...data,
+    ...(data && "collegeAddress" in data
+      ? { college_address: data.collegeAddress || null }
+      : {}),
+  };
+  const res = await api.put(`/candidates/${id}/academic-info`, payload);
   return mapCandidate(res.data);
+};
+
+export interface GenerateConfirmationLetterPayload {
+  addressed_to?: string;
+  college_name?: string;
+  college_address?: string;
+  mode?: string;
+  duration?: string;
+  domain?: string;
+  start_date?: string;
+  issue_date?: string;
+}
+
+export interface GenerateConfirmationLetterResponse {
+  success: boolean;
+  detail: string;
+  confirmation_letter_url: string;
+}
+
+export const generateConfirmationLetter = async (
+  id: string,
+  payload?: GenerateConfirmationLetterPayload
+): Promise<GenerateConfirmationLetterResponse> => {
+  const res = await api.post(`/candidates/${id}/generate-confirmation-letter`, payload || {});
+  return res.data;
 };
 
 export const updateCandidateProfessionalInfo = async (id: string, data: any): Promise<Candidate> => {

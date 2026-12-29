@@ -20,6 +20,7 @@ export default function CandidateApply() {
   const [programmeDomain, setProgrammeDomain] = useState("");
   const [modeOfLearning, setModeOfLearning] = useState("Offline");
   const [collegeName, setCollegeName] = useState("");
+  const [collegeAddress, setCollegeAddress] = useState("");
   const [dateOfBirth, setDateOfBirth] = useState("");
   const [gender, setGender] = useState("");
   const [referenceDetails, setReferenceDetails] = useState("");
@@ -168,6 +169,7 @@ export default function CandidateApply() {
         programmeDomain: courseApplied === "Faculty Development Programme (FDP)" ? programmeDomain : undefined,
         modeOfLearning,
         collegeName,
+        collegeAddress,
         dateOfBirth: dateOfBirth ? new Date(dateOfBirth).toISOString() : undefined,
         gender,
         referenceDetails,
@@ -511,6 +513,16 @@ export default function CandidateApply() {
                     style={styles.input}
                   />
                 </div>
+              </div>
+              <div style={styles.formGroup}>
+                <label style={styles.label}>College Full Address</label>
+                <textarea
+                  value={collegeAddress}
+                  onChange={(e) => setCollegeAddress(e.target.value)}
+                  placeholder="Enter college full address (for confirmation letter / official records)"
+                  rows={3}
+                  style={{ ...styles.input, resize: "vertical", minHeight: "76px" }}
+                />
               </div>
             </div>
           </div>

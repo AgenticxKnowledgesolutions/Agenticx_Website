@@ -23,6 +23,7 @@ import {
   getProgramOptions,
   enrollAdditionalCourse,
   getCandidatesByLeadId,
+  generateConfirmationLetter,
 } from "../../../../services/candidateService";
 import type { Candidate, AdminNotification, ProgramOption } from "../../../../services/candidateService";
 import { getCourses } from "../../../../services/courseService";
@@ -76,6 +77,20 @@ export default function CandidatesAdmin() {
   const [enrollError, setEnrollError] = useState<string | null>(null);
   // loadingEnrolled: shown while fetching sibling applications
   const [loadingEnrolled, setLoadingEnrolled] = useState(false);
+
+  // ── Confirmation Letter Generator Modal state ──────────────────────────────
+  const [confirmationModalOpen, setConfirmationModalOpen] = useState(false);
+  const [isGeneratingConfirmation, setIsGeneratingConfirmation] = useState(false);
+  const [confirmationForm, setConfirmationForm] = useState({
+    addressedTo: "The Principal / Internship Coordinator",
+    collegeName: "",
+    collegeAddress: "",
+    mode: "Offline",
+    duration: "6-8 Weeks",
+    domain: "",
+    startDate: "",
+    issueDate: "",
+  });
   // ────────────────────────────────────────────────────────────────────────────
 
   // Manual payment fields
@@ -143,6 +158,7 @@ export default function CandidatesAdmin() {
       pgDetails: c.pgDetails || "",
       universityName: c.universityName || "",
       collegeName: c.collegeName || "",
+      collegeAddress: c.collegeAddress || "",
       qualification: c.qualification || "",
       academicPercentage: c.academicPercentage != null ? String(c.academicPercentage) : "",
       academicCgpa: c.academicCgpa != null ? String(c.academicCgpa) : "",
@@ -515,6 +531,7 @@ export default function CandidatesAdmin() {
         pg_details: academicForm.pgDetails || null,
         university_name: academicForm.universityName || null,
         college_name: academicForm.collegeName || null,
+        college_address: academicForm.collegeAddress || null,
         qualification: academicForm.qualification || null,
         academic_percentage: academicForm.academicPercentage ? parseFloat(academicForm.academicPercentage) : null,
         academic_cgpa: academicForm.academicCgpa ? parseFloat(academicForm.academicCgpa) : null,
@@ -533,6 +550,58 @@ export default function CandidatesAdmin() {
       alert(err.response?.data?.detail || "Failed to update academic info.");
     } finally {
       setSavingAcademic(false);
+    }
+  };
+
+  const openConfirmationLetterModal = () => {
+    if (!selectedCandidate) return;
+    const formatDisplayDate = (iso?: string) => {
+      if (!iso) return "";
+      const parsed = new Date(iso);
+      if (Number.isNaN(parsed.getTime())) return "";
+      return parsed.toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+      });
+    };
+    setConfirmationForm({
+      addressedTo: "The Principal / Internship Coordinator",
+      collegeName: selectedCandidate.collegeName || "",
+      collegeAddress: selectedCandidate.collegeAddress || "",
+      mode: selectedCandidate.modeOfLearning || "Offline",
+      duration: selectedCandidate.courseDuration || "6-8 Weeks",
+      domain: selectedCandidate.programmeDomain || selectedCandidate.courseApplied || "",
+      startDate: formatDisplayDate(selectedCandidate.courseStartDate),
+      issueDate: formatDisplayDate(new Date().toISOString()),
+    });
+    setConfirmationModalOpen(true);
+  };
+
+  const handleGenerateConfirmationLetter = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedCandidate) return;
+    setIsGeneratingConfirmation(true);
+    try {
+      const res = await generateConfirmationLetter(selectedCandidate.id, {
+        addressed_to: confirmationForm.addressedTo || undefined,
+        college_name: confirmationForm.collegeName || undefined,
+        college_address: confirmationForm.collegeAddress || undefined,
+        mode: confirmationForm.mode || undefined,
+        duration: confirmationForm.duration || undefined,
+        domain: confirmationForm.domain || undefined,
+        start_date: confirmationForm.startDate || undefined,
+        issue_date: confirmationForm.issueDate || undefined,
+      });
+      await loadSelectedCandidate(selectedCandidate.id);
+      await loadCandidates();
+      setConfirmationModalOpen(false);
+      showToast(res.detail || "Confirmation letter generated successfully!", "success");
+    } catch (err: any) {
+      console.error("Failed to generate confirmation letter:", err);
+      alert(err.response?.data?.detail || "Failed to generate confirmation letter.");
+    } finally {
+      setIsGeneratingConfirmation(false);
     }
   };
 
@@ -2027,6 +2096,7 @@ export default function CandidatesAdmin() {
                         <div className="details-grid-two-col">
                           <div className="info-item"><span className="label">Qualification</span><span className="value">{selectedCandidate.qualification || "N/A"}</span></div>
                           <div className="info-item"><span className="label">College Name</span><span className="value">{selectedCandidate.collegeName || "N/A"}</span></div>
+                          <div className="info-item" style={{ gridColumn: "1 / -1" }}><span className="label">College Full Address</span><span className="value">{selectedCandidate.collegeAddress || "N/A"}</span></div>
                           <div className="info-item"><span className="label">University</span><span className="value">{selectedCandidate.universityName || "N/A"}</span></div>
                           <div className="info-item"><span className="label">SSLC</span><span className="value">{selectedCandidate.sslcDetails || "N/A"}</span></div>
                           <div className="info-item"><span className="label">Plus Two</span><span className="value">{selectedCandidate.plusTwoDetails || "N/A"}</span></div>
@@ -2042,6 +2112,7 @@ export default function CandidatesAdmin() {
                         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
                           <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Highest Qualification</label><input type="text" value={academicForm.qualification} onChange={e => setAcademicForm({ ...academicForm, qualification: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
                           <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>College / Institution Name</label><input type="text" value={academicForm.collegeName} onChange={e => setAcademicForm({ ...academicForm, collegeName: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
+                          <div style={{ gridColumn: "1 / -1" }}><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>College Full Address</label><textarea rows={2} placeholder="Enter college full address..." value={academicForm.collegeAddress || ""} onChange={e => setAcademicForm({ ...academicForm, collegeAddress: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px", resize: "vertical" }} /></div>
                           <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>University Name</label><input type="text" value={academicForm.universityName} onChange={e => setAcademicForm({ ...academicForm, universityName: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
                           <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>SSLC Details / %</label><input type="text" placeholder="e.g. 88%" value={academicForm.sslcDetails} onChange={e => setAcademicForm({ ...academicForm, sslcDetails: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
                           <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Plus Two Details / %</label><input type="text" placeholder="e.g. 92%" value={academicForm.plusTwoDetails} onChange={e => setAcademicForm({ ...academicForm, plusTwoDetails: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
@@ -2479,14 +2550,32 @@ export default function CandidatesAdmin() {
                                       </button>
                                     )
                                   ) : (
-                                    <button
-                                      type="button"
-                                      className="doc-upload-label"
-                                      onClick={() => triggerFileUpload(doc.key)}
-                                      disabled={actionLoading}
-                                    >
-                                      {hasDoc ? "🔄 Replace" : "📤 Upload"}
-                                    </button>
+                                    <>
+                                      {doc.key === "confirmation-letter" && (
+                                        <button
+                                          type="button"
+                                          className="doc-upload-label"
+                                          onClick={openConfirmationLetterModal}
+                                          disabled={actionLoading || isGeneratingConfirmation}
+                                          style={{
+                                            background: "rgba(16, 185, 129, 0.12)",
+                                            border: "1px solid rgba(16, 185, 129, 0.3)",
+                                            color: "#10b981",
+                                            cursor: "pointer"
+                                          }}
+                                        >
+                                          📄 Generate
+                                        </button>
+                                      )}
+                                      <button
+                                        type="button"
+                                        className="doc-upload-label"
+                                        onClick={() => triggerFileUpload(doc.key)}
+                                        disabled={actionLoading}
+                                      >
+                                        {hasDoc ? "🔄 Replace" : "📤 Upload"}
+                                      </button>
+                                    </>
                                   )
                                 )}
                               </div>
@@ -3063,6 +3152,181 @@ export default function CandidatesAdmin() {
                 {confirmDialog.confirmText || 'Confirm'}
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── Generate Confirmation Letter Modal ─────────────────────────────── */}
+      {confirmationModalOpen && selectedCandidate && (
+        <div style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundColor: 'rgba(0, 0, 0, 0.75)',
+          backdropFilter: 'blur(4px)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          zIndex: 9999,
+          padding: '20px'
+        }}>
+          <div style={{
+            background: '#1e293b',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
+            borderRadius: '16px',
+            padding: '24px',
+            maxWidth: '540px',
+            width: '100%',
+            maxHeight: '90vh',
+            overflowY: 'auto',
+            boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4)',
+            color: '#fff'
+          }}>
+            <h3 style={{
+              margin: '0 0 8px 0',
+              fontSize: '18px',
+              fontWeight: 700,
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              color: '#10b981'
+            }}>
+              <span>📄</span>
+              Generate Confirmation Letter
+            </h3>
+            <p style={{ margin: '0 0 18px 0', fontSize: '13px', color: '#94a3b8' }}>
+              Pre-filled for <strong style={{ color: '#fff' }}>{selectedCandidate.fullName}</strong> ({selectedCandidate.applicationNumber}).
+            </p>
+
+            <form onSubmit={handleGenerateConfirmationLetter} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div>
+                <label style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600, marginBottom: '4px', display: 'block' }}>Addressed To</label>
+                <input
+                  type="text"
+                  value={confirmationForm.addressedTo}
+                  onChange={e => setConfirmationForm({ ...confirmationForm, addressedTo: e.target.value })}
+                  style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
+                />
+              </div>
+
+              <div>
+                <label style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600, marginBottom: '4px', display: 'block' }}>College Name</label>
+                <input
+                  type="text"
+                  value={confirmationForm.collegeName}
+                  onChange={e => setConfirmationForm({ ...confirmationForm, collegeName: e.target.value })}
+                  style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
+                />
+              </div>
+
+              <div>
+                <label style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600, marginBottom: '4px', display: 'block' }}>College Full Address</label>
+                <textarea
+                  rows={2}
+                  value={confirmationForm.collegeAddress}
+                  onChange={e => setConfirmationForm({ ...confirmationForm, collegeAddress: e.target.value })}
+                  style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '8px', color: '#fff', fontSize: '13px', resize: 'vertical' }}
+                />
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                <div>
+                  <label style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600, marginBottom: '4px', display: 'block' }}>Mode</label>
+                  <select
+                    value={confirmationForm.mode}
+                    onChange={e => setConfirmationForm({ ...confirmationForm, mode: e.target.value })}
+                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
+                  >
+                    <option value="Offline">Offline</option>
+                    <option value="Online">Online</option>
+                    <option value="Hybrid">Hybrid</option>
+                  </select>
+                </div>
+                <div>
+                  <label style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600, marginBottom: '4px', display: 'block' }}>Duration</label>
+                  <input
+                    type="text"
+                    value={confirmationForm.duration}
+                    onChange={e => setConfirmationForm({ ...confirmationForm, duration: e.target.value })}
+                    placeholder="e.g. 6-8 Weeks"
+                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600, marginBottom: '4px', display: 'block' }}>Domain(s)</label>
+                <input
+                  type="text"
+                  value={confirmationForm.domain}
+                  onChange={e => setConfirmationForm({ ...confirmationForm, domain: e.target.value })}
+                  placeholder="e.g. AI & Machine Learning"
+                  style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
+                />
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                <div>
+                  <label style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600, marginBottom: '4px', display: 'block' }}>Tentative Start Date</label>
+                  <input
+                    type="text"
+                    value={confirmationForm.startDate}
+                    onChange={e => setConfirmationForm({ ...confirmationForm, startDate: e.target.value })}
+                    placeholder="e.g. 01 April 2026"
+                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
+                  />
+                </div>
+                <div>
+                  <label style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600, marginBottom: '4px', display: 'block' }}>Issue Date</label>
+                  <input
+                    type="text"
+                    value={confirmationForm.issueDate}
+                    onChange={e => setConfirmationForm({ ...confirmationForm, issueDate: e.target.value })}
+                    placeholder="e.g. 29 December 2026"
+                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
+                  />
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '10px' }}>
+                <button
+                  type="button"
+                  onClick={() => setConfirmationModalOpen(false)}
+                  disabled={isGeneratingConfirmation}
+                  style={{
+                    padding: '9px 16px',
+                    borderRadius: '8px',
+                    border: '1px solid rgba(255,255,255,0.15)',
+                    background: 'transparent',
+                    color: '#cbd5e1',
+                    fontSize: '13px',
+                    fontWeight: 600,
+                    cursor: 'pointer'
+                  }}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={isGeneratingConfirmation}
+                  style={{
+                    padding: '9px 18px',
+                    borderRadius: '8px',
+                    border: 'none',
+                    background: '#10b981',
+                    color: '#fff',
+                    fontSize: '13px',
+                    fontWeight: 600,
+                    cursor: isGeneratingConfirmation ? 'not-allowed' : 'pointer',
+                    opacity: isGeneratingConfirmation ? 0.7 : 1
+                  }}
+                >
+                  {isGeneratingConfirmation ? 'Generating...' : '📄 Generate PDF'}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}
