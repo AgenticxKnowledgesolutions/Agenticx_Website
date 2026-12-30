@@ -3164,61 +3164,95 @@ export default function CandidatesAdmin() {
 
       {/* ── Generate Confirmation Letter Modal ─────────────────────────────── */}
       {confirmationModalOpen && selectedCandidate && (
-        <div style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          backgroundColor: 'rgba(0, 0, 0, 0.75)',
-          backdropFilter: 'blur(4px)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: 9999,
-          padding: '20px'
-        }}>
-          <div style={{
-            background: '#1e293b',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
-            borderRadius: '16px',
-            padding: '24px',
-            maxWidth: '540px',
-            width: '100%',
-            maxHeight: '90vh',
-            overflowY: 'auto',
-            boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4)',
-            color: '#fff'
-          }}>
-            <h3 style={{
-              margin: '0 0 8px 0',
-              fontSize: '18px',
-              fontWeight: 700,
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              color: '#10b981'
-            }}>
-              <span>📄</span>
-              Generate Confirmation Letter
-            </h3>
+        <div
+          onClick={() => { if (!isGeneratingConfirmation) setConfirmationModalOpen(false); }}
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            backgroundColor: 'rgba(0, 0, 0, 0.75)',
+            backdropFilter: 'blur(4px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 9999,
+            padding: '20px'
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              background: '#1e293b',
+              border: '1px solid rgba(255, 255, 255, 0.1)',
+              borderRadius: '16px',
+              padding: '24px',
+              maxWidth: '540px',
+              width: '100%',
+              maxHeight: '90vh',
+              overflowY: 'auto',
+              boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4)',
+              color: '#fff'
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', marginBottom: '8px' }}>
+              <h3 style={{
+                margin: 0,
+                fontSize: '18px',
+                fontWeight: 700,
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                color: '#10b981'
+              }}>
+                <span>📄</span>
+                Generate Confirmation Letter
+              </h3>
+              <button
+                type="button"
+                onClick={() => setConfirmationModalOpen(false)}
+                disabled={isGeneratingConfirmation}
+                aria-label="Close modal"
+                style={{
+                  width: '32px',
+                  height: '32px',
+                  borderRadius: '50%',
+                  border: '1px solid rgba(255, 255, 255, 0.15)',
+                  background: 'rgba(255, 255, 255, 0.08)',
+                  color: '#e2e8f0',
+                  fontSize: '18px',
+                  lineHeight: 1,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: isGeneratingConfirmation ? 'not-allowed' : 'pointer',
+                  flexShrink: 0
+                }}
+              >
+                ×
+              </button>
+            </div>
             <p style={{ margin: '0 0 18px 0', fontSize: '13px', color: '#94a3b8' }}>
               Pre-filled for <strong style={{ color: '#fff' }}>{selectedCandidate.fullName}</strong> ({selectedCandidate.applicationNumber}).
             </p>
 
             <form onSubmit={handleGenerateConfirmationLetter} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <div>
-                <label style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600, marginBottom: '4px', display: 'block' }}>Addressed To</label>
+                <label style={{ fontSize: '12px', color: '#34d399', fontWeight: 700, marginBottom: '4px', display: 'block' }}>Addressed To</label>
                 <input
                   type="text"
                   value={confirmationForm.addressedTo}
                   onChange={e => setConfirmationForm({ ...confirmationForm, addressedTo: e.target.value })}
-                  style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
+                  style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(52, 211, 153, 0.35)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
                 />
               </div>
 
               <div>
-                <label style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600, marginBottom: '4px', display: 'block' }}>College Name</label>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
+                  <label style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600 }}>College Name</label>
+                  <span style={{ fontSize: '10px', color: '#94a3b8', background: 'rgba(148, 163, 184, 0.14)', padding: '1px 6px', borderRadius: '999px' }}>Auto-filled</span>
+                </div>
                 <input
                   type="text"
                   value={confirmationForm.collegeName}
@@ -3228,7 +3262,10 @@ export default function CandidatesAdmin() {
               </div>
 
               <div>
-                <label style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600, marginBottom: '4px', display: 'block' }}>College Full Address</label>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
+                  <label style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600 }}>College Full Address</label>
+                  <span style={{ fontSize: '10px', color: '#94a3b8', background: 'rgba(148, 163, 184, 0.14)', padding: '1px 6px', borderRadius: '999px' }}>Auto-filled</span>
+                </div>
                 <textarea
                   rows={2}
                   value={confirmationForm.collegeAddress}
@@ -3239,11 +3276,11 @@ export default function CandidatesAdmin() {
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                 <div>
-                  <label style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600, marginBottom: '4px', display: 'block' }}>Mode</label>
+                  <label style={{ fontSize: '12px', color: '#34d399', fontWeight: 700, marginBottom: '4px', display: 'block' }}>Mode</label>
                   <select
                     value={confirmationForm.mode}
                     onChange={e => setConfirmationForm({ ...confirmationForm, mode: e.target.value })}
-                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
+                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(52, 211, 153, 0.35)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
                   >
                     <option value="Offline">Offline</option>
                     <option value="Online">Online</option>
@@ -3251,47 +3288,47 @@ export default function CandidatesAdmin() {
                   </select>
                 </div>
                 <div>
-                  <label style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600, marginBottom: '4px', display: 'block' }}>Duration</label>
+                  <label style={{ fontSize: '12px', color: '#34d399', fontWeight: 700, marginBottom: '4px', display: 'block' }}>Duration</label>
                   <input
                     type="text"
                     value={confirmationForm.duration}
                     onChange={e => setConfirmationForm({ ...confirmationForm, duration: e.target.value })}
                     placeholder="e.g. 6-8 Weeks"
-                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
+                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(52, 211, 153, 0.35)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
                   />
                 </div>
               </div>
 
               <div>
-                <label style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600, marginBottom: '4px', display: 'block' }}>Domain(s)</label>
+                <label style={{ fontSize: '12px', color: '#34d399', fontWeight: 700, marginBottom: '4px', display: 'block' }}>Domain(s)</label>
                 <input
                   type="text"
                   value={confirmationForm.domain}
                   onChange={e => setConfirmationForm({ ...confirmationForm, domain: e.target.value })}
                   placeholder="e.g. AI & Machine Learning"
-                  style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
+                  style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(52, 211, 153, 0.35)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
                 />
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                 <div>
-                  <label style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600, marginBottom: '4px', display: 'block' }}>Tentative Start Date</label>
+                  <label style={{ fontSize: '12px', color: '#34d399', fontWeight: 700, marginBottom: '4px', display: 'block' }}>Tentative Start Date</label>
                   <input
                     type="text"
                     value={confirmationForm.startDate}
                     onChange={e => setConfirmationForm({ ...confirmationForm, startDate: e.target.value })}
                     placeholder="e.g. 01 April 2026"
-                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
+                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(52, 211, 153, 0.35)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
                   />
                 </div>
                 <div>
-                  <label style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600, marginBottom: '4px', display: 'block' }}>Issue Date</label>
+                  <label style={{ fontSize: '12px', color: '#34d399', fontWeight: 700, marginBottom: '4px', display: 'block' }}>Issue Date</label>
                   <input
                     type="text"
                     value={confirmationForm.issueDate}
                     onChange={e => setConfirmationForm({ ...confirmationForm, issueDate: e.target.value })}
                     placeholder="e.g. 29 December 2026"
-                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
+                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(52, 211, 153, 0.35)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
                   />
                 </div>
               </div>
