@@ -3244,7 +3244,7 @@ export default function CandidatesAdmin() {
                   type="text"
                   value={confirmationForm.addressedTo}
                   onChange={e => setConfirmationForm({ ...confirmationForm, addressedTo: e.target.value })}
-                  style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(52, 211, 153, 0.35)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
+                  style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: 'rgba(16, 185, 129, 0.1)', border: '1.5px solid rgba(52, 211, 153, 0.75)', boxShadow: '0 0 0 2px rgba(16, 185, 129, 0.14)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
                 />
               </div>
 
@@ -3280,7 +3280,7 @@ export default function CandidatesAdmin() {
                   <select
                     value={confirmationForm.mode}
                     onChange={e => setConfirmationForm({ ...confirmationForm, mode: e.target.value })}
-                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(52, 211, 153, 0.35)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
+                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: 'rgba(16, 185, 129, 0.1)', border: '1.5px solid rgba(52, 211, 153, 0.75)', boxShadow: '0 0 0 2px rgba(16, 185, 129, 0.14)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
                   >
                     <option value="Offline">Offline</option>
                     <option value="Online">Online</option>
@@ -3294,7 +3294,7 @@ export default function CandidatesAdmin() {
                     value={confirmationForm.duration}
                     onChange={e => setConfirmationForm({ ...confirmationForm, duration: e.target.value })}
                     placeholder="e.g. 6-8 Weeks"
-                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(52, 211, 153, 0.35)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
+                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: 'rgba(16, 185, 129, 0.1)', border: '1.5px solid rgba(52, 211, 153, 0.75)', boxShadow: '0 0 0 2px rgba(16, 185, 129, 0.14)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
                   />
                 </div>
               </div>
@@ -3306,7 +3306,7 @@ export default function CandidatesAdmin() {
                   value={confirmationForm.domain}
                   onChange={e => setConfirmationForm({ ...confirmationForm, domain: e.target.value })}
                   placeholder="e.g. AI & Machine Learning"
-                  style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(52, 211, 153, 0.35)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
+                  style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: 'rgba(16, 185, 129, 0.1)', border: '1.5px solid rgba(52, 211, 153, 0.75)', boxShadow: '0 0 0 2px rgba(16, 185, 129, 0.14)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
                 />
               </div>
 
@@ -3318,7 +3318,7 @@ export default function CandidatesAdmin() {
                     value={confirmationForm.startDate}
                     onChange={e => setConfirmationForm({ ...confirmationForm, startDate: e.target.value })}
                     placeholder="e.g. 01 April 2026"
-                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(52, 211, 153, 0.35)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
+                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: 'rgba(16, 185, 129, 0.1)', border: '1.5px solid rgba(52, 211, 153, 0.75)', boxShadow: '0 0 0 2px rgba(16, 185, 129, 0.14)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
                   />
                 </div>
                 <div>
@@ -3328,7 +3328,7 @@ export default function CandidatesAdmin() {
                     value={confirmationForm.issueDate}
                     onChange={e => setConfirmationForm({ ...confirmationForm, issueDate: e.target.value })}
                     placeholder="e.g. 29 December 2026"
-                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(52, 211, 153, 0.35)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
+                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: 'rgba(16, 185, 129, 0.1)', border: '1.5px solid rgba(52, 211, 153, 0.75)', boxShadow: '0 0 0 2px rgba(16, 185, 129, 0.14)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
                   />
                 </div>
               </div>
