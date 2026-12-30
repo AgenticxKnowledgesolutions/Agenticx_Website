@@ -2549,33 +2549,39 @@ export default function CandidatesAdmin() {
                                         {isRegenerating ? "Regenerating..." : "🔄 Regenerate"}
                                       </button>
                                     )
+                                  ) : doc.key === "confirmation-letter" ? (
+                                    <button
+                                      type="button"
+                                      className="doc-upload-label"
+                                      onClick={openConfirmationLetterModal}
+                                      disabled={actionLoading || isGeneratingConfirmation}
+                                      style={
+                                        hasDoc
+                                          ? {
+                                              background: "rgba(59, 130, 246, 0.1)",
+                                              border: "1px solid rgba(59, 130, 246, 0.2)",
+                                              color: "#3b82f6",
+                                              cursor: "pointer"
+                                            }
+                                          : {
+                                              background: "rgba(16, 185, 129, 0.12)",
+                                              border: "1px solid rgba(16, 185, 129, 0.3)",
+                                              color: "#10b981",
+                                              cursor: "pointer"
+                                            }
+                                      }
+                                    >
+                                      {hasDoc ? "🔄 Regenerate" : "📄 Generate"}
+                                    </button>
                                   ) : (
-                                    <>
-                                      {doc.key === "confirmation-letter" && (
-                                        <button
-                                          type="button"
-                                          className="doc-upload-label"
-                                          onClick={openConfirmationLetterModal}
-                                          disabled={actionLoading || isGeneratingConfirmation}
-                                          style={{
-                                            background: "rgba(16, 185, 129, 0.12)",
-                                            border: "1px solid rgba(16, 185, 129, 0.3)",
-                                            color: "#10b981",
-                                            cursor: "pointer"
-                                          }}
-                                        >
-                                          📄 Generate
-                                        </button>
-                                      )}
-                                      <button
-                                        type="button"
-                                        className="doc-upload-label"
-                                        onClick={() => triggerFileUpload(doc.key)}
-                                        disabled={actionLoading}
-                                      >
-                                        {hasDoc ? "🔄 Replace" : "📤 Upload"}
-                                      </button>
-                                    </>
+                                    <button
+                                      type="button"
+                                      className="doc-upload-label"
+                                      onClick={() => triggerFileUpload(doc.key)}
+                                      disabled={actionLoading}
+                                    >
+                                      {hasDoc ? "🔄 Replace" : "📤 Upload"}
+                                    </button>
                                   )
                                 )}
                               </div>
