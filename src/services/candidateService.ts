@@ -631,6 +631,13 @@ export const generateConfirmationLetter = async (
   return res.data;
 };
 
+export const deleteConfirmationLetter = async (
+  id: string
+): Promise<{ success: boolean; detail: string }> => {
+  const res = await api.delete(`/candidates/${id}/confirmation-letter`);
+  return res.data;
+};
+
 export const updateCandidateProfessionalInfo = async (id: string, data: any): Promise<Candidate> => {
   const res = await api.put(`/candidates/${id}/professional-info`, data);
   return mapCandidate(res.data);

@@ -24,6 +24,7 @@ import {
   enrollAdditionalCourse,
   getCandidatesByLeadId,
   generateConfirmationLetter,
+  deleteConfirmationLetter,
 } from "../../../../services/candidateService";
 import type { Candidate, AdminNotification, ProgramOption } from "../../../../services/candidateService";
 import { getCourses } from "../../../../services/courseService";
@@ -81,6 +82,7 @@ export default function CandidatesAdmin() {
   // ── Confirmation Letter Generator Modal state ──────────────────────────────
   const [confirmationModalOpen, setConfirmationModalOpen] = useState(false);
   const [isGeneratingConfirmation, setIsGeneratingConfirmation] = useState(false);
+  const [isDeletingConfirmation, setIsDeletingConfirmation] = useState(false);
   const [confirmationForm, setConfirmationForm] = useState({
     addressedTo: "The Principal / Internship Coordinator",
     collegeName: "",
@@ -602,6 +604,23 @@ export default function CandidatesAdmin() {
       alert(err.response?.data?.detail || "Failed to generate confirmation letter.");
     } finally {
       setIsGeneratingConfirmation(false);
+    }
+  };
+
+  const handleDeleteConfirmationLetter = async () => {
+    if (!selectedCandidate) return;
+    if (!window.confirm(`Remove confirmation letter for ${selectedCandidate.fullName}?`)) return;
+    setIsDeletingConfirmation(true);
+    try {
+      const res = await deleteConfirmationLetter(selectedCandidate.id);
+      await loadSelectedCandidate(selectedCandidate.id);
+      await loadCandidates();
+      showToast(res.detail || "Confirmation letter removed.", "success");
+    } catch (err: any) {
+      console.error("Failed to delete confirmation letter:", err);
+      alert(err.response?.data?.detail || "Failed to remove confirmation letter.");
+    } finally {
+      setIsDeletingConfirmation(false);
     }
   };
 
@@ -2550,29 +2569,47 @@ export default function CandidatesAdmin() {
                                       </button>
                                     )
                                   ) : doc.key === "confirmation-letter" ? (
-                                    <button
-                                      type="button"
-                                      className="doc-upload-label"
-                                      onClick={openConfirmationLetterModal}
-                                      disabled={actionLoading || isGeneratingConfirmation}
-                                      style={
-                                        hasDoc
-                                          ? {
-                                              background: "rgba(59, 130, 246, 0.1)",
-                                              border: "1px solid rgba(59, 130, 246, 0.2)",
-                                              color: "#3b82f6",
-                                              cursor: "pointer"
-                                            }
-                                          : {
-                                              background: "rgba(16, 185, 129, 0.12)",
-                                              border: "1px solid rgba(16, 185, 129, 0.3)",
-                                              color: "#10b981",
-                                              cursor: "pointer"
-                                            }
-                                      }
-                                    >
-                                      {hasDoc ? "🔄 Regenerate" : "📄 Generate"}
-                                    </button>
+                                    <>
+                                      <button
+                                        type="button"
+                                        className="doc-upload-label"
+                                        onClick={openConfirmationLetterModal}
+                                        disabled={actionLoading || isGeneratingConfirmation || isDeletingConfirmation}
+                                        style={
+                                          hasDoc
+                                            ? {
+                                                background: "rgba(59, 130, 246, 0.1)",
+                                                border: "1px solid rgba(59, 130, 246, 0.2)",
+                                                color: "#3b82f6",
+                                                cursor: "pointer"
+                                              }
+                                            : {
+                                                background: "rgba(16, 185, 129, 0.12)",
+                                                border: "1px solid rgba(16, 185, 129, 0.3)",
+                                                color: "#10b981",
+                                                cursor: "pointer"
+                                              }
+                                        }
+                                      >
+                                        {hasDoc ? "🔄 Regenerate" : "📄 Generate"}
+                                      </button>
+                                      {hasDoc && (
+                                        <button
+                                          type="button"
+                                          className="doc-upload-label"
+                                          onClick={handleDeleteConfirmationLetter}
+                                          disabled={actionLoading || isGeneratingConfirmation || isDeletingConfirmation}
+                                          style={{
+                                            background: "rgba(239, 68, 68, 0.12)",
+                                            border: "1px solid rgba(239, 68, 68, 0.3)",
+                                            color: "#ef4444",
+                                            cursor: isDeletingConfirmation ? "not-allowed" : "pointer"
+                                          }}
+                                        >
+                                          {isDeletingConfirmation ? "Deleting..." : "🗑️ Delete"}
+                                        </button>
+                                      )}
+                                    </>
                                   ) : (
                                     <button
                                       type="button"
