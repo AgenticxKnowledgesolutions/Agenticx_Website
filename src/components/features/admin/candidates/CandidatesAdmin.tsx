@@ -1686,8 +1686,8 @@ export default function CandidatesAdmin() {
                           onClick={() => setSelectedCandidateId(c.id)}
                           style={{
                             ...styles.mobileCard,
-                            borderColor: selectedCandidateId === c.id ? "#3b82f6" : groupSelected ? "rgba(59, 130, 246, 0.4)" : "rgba(255, 255, 255, 0.08)",
-                            background: groupSelected ? "rgba(59, 130, 246, 0.03)" : styles.mobileCard.background,
+                            borderColor: selectedCandidateId === c.id ? "#0052fe" : groupSelected ? "rgba(0, 82, 254, 0.4)" : "#e2e8f0",
+                            background: groupSelected ? "rgba(0, 82, 254, 0.04)" : styles.mobileCard.background,
                           }}
                         >
                           <div style={styles.cardHeader}>
@@ -1902,15 +1902,15 @@ export default function CandidatesAdmin() {
                             onClick={() => switchToApplication(app.id)}
                             style={{
                               background: isActive
-                                ? "linear-gradient(135deg, rgba(139, 92, 246, 0.25) 0%, rgba(109, 40, 217, 0.25) 100%)"
-                                : "rgba(255, 255, 255, 0.04)",
+                                ? "rgba(139, 92, 246, 0.1)"
+                                : "#f8fafc",
                               border: isActive
-                                ? "1.5px solid rgba(139, 92, 246, 0.6)"
-                                : "1px solid rgba(255, 255, 255, 0.1)",
+                                ? "1.5px solid rgba(139, 92, 246, 0.55)"
+                                : "1px solid #e2e8f0",
                               borderRadius: "10px",
                               padding: "10px 16px",
                               cursor: "pointer",
-                              color: "#fff",
+                              color: "#0f172a",
                               textAlign: "left",
                               minWidth: "180px",
                               transition: "all 0.2s",
@@ -2052,26 +2052,26 @@ export default function CandidatesAdmin() {
                         </div>
                       ) : (
                         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Full Name *</label><input type="text" value={personalForm.fullName} onChange={e => setPersonalForm({ ...personalForm, fullName: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Preferred Name</label><input type="text" value={personalForm.preferredName} onChange={e => setPersonalForm({ ...personalForm, preferredName: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Email *</label><input type="email" value={personalForm.email} onChange={e => setPersonalForm({ ...personalForm, email: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Mobile Phone *</label><input type="text" value={personalForm.phone} onChange={e => setPersonalForm({ ...personalForm, phone: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>WhatsApp / Alt Mobile</label><input type="text" value={personalForm.whatsappNumber} onChange={e => setPersonalForm({ ...personalForm, whatsappNumber: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Emergency Contact</label><input type="text" value={personalForm.emergencyContact} onChange={e => setPersonalForm({ ...personalForm, emergencyContact: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Date of Birth</label><input type="date" value={personalForm.dateOfBirth} onChange={e => setPersonalForm({ ...personalForm, dateOfBirth: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Gender</label><select value={personalForm.gender} onChange={e => setPersonalForm({ ...personalForm, gender: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }}><option value="">Select Gender</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>New Aadhaar Number (12 Digits)</label><input type="text" placeholder="Update Aadhaar" value={personalForm.aadhaarNumber} onChange={e => setPersonalForm({ ...personalForm, aadhaarNumber: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>PAN Number</label><input type="text" placeholder="e.g. ABCDE1234F" value={personalForm.panNumber} onChange={e => setPersonalForm({ ...personalForm, panNumber: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>City</label><input type="text" value={personalForm.city} onChange={e => setPersonalForm({ ...personalForm, city: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>District</label><input type="text" value={personalForm.district} onChange={e => setPersonalForm({ ...personalForm, district: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>State</label><input type="text" value={personalForm.state} onChange={e => setPersonalForm({ ...personalForm, state: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Country</label><input type="text" value={personalForm.country} onChange={e => setPersonalForm({ ...personalForm, country: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Pincode</label><input type="text" value={personalForm.pincode} onChange={e => setPersonalForm({ ...personalForm, pincode: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Guardian Name</label><input type="text" value={personalForm.parentGuardianName} onChange={e => setPersonalForm({ ...personalForm, parentGuardianName: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Guardian Occupation</label><input type="text" value={personalForm.parentGuardianOccupation} onChange={e => setPersonalForm({ ...personalForm, parentGuardianOccupation: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Guardian Phone</label><input type="text" value={personalForm.parentGuardianPhone} onChange={e => setPersonalForm({ ...personalForm, parentGuardianPhone: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Guardian Relationship</label><input type="text" value={personalForm.parentGuardianRelationship} onChange={e => setPersonalForm({ ...personalForm, parentGuardianRelationship: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div style={{ gridColumn: "1 / -1" }}><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Address</label><textarea rows={2} value={personalForm.address} onChange={e => setPersonalForm({ ...personalForm, address: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px", resize: "none" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Full Name *</label><input type="text" value={personalForm.fullName} onChange={e => setPersonalForm({ ...personalForm, fullName: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Preferred Name</label><input type="text" value={personalForm.preferredName} onChange={e => setPersonalForm({ ...personalForm, preferredName: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Email *</label><input type="email" value={personalForm.email} onChange={e => setPersonalForm({ ...personalForm, email: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Mobile Phone *</label><input type="text" value={personalForm.phone} onChange={e => setPersonalForm({ ...personalForm, phone: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>WhatsApp / Alt Mobile</label><input type="text" value={personalForm.whatsappNumber} onChange={e => setPersonalForm({ ...personalForm, whatsappNumber: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Emergency Contact</label><input type="text" value={personalForm.emergencyContact} onChange={e => setPersonalForm({ ...personalForm, emergencyContact: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Date of Birth</label><input type="date" value={personalForm.dateOfBirth} onChange={e => setPersonalForm({ ...personalForm, dateOfBirth: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Gender</label><select value={personalForm.gender} onChange={e => setPersonalForm({ ...personalForm, gender: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }}><option value="">Select Gender</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>New Aadhaar Number (12 Digits)</label><input type="text" placeholder="Update Aadhaar" value={personalForm.aadhaarNumber} onChange={e => setPersonalForm({ ...personalForm, aadhaarNumber: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>PAN Number</label><input type="text" placeholder="e.g. ABCDE1234F" value={personalForm.panNumber} onChange={e => setPersonalForm({ ...personalForm, panNumber: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>City</label><input type="text" value={personalForm.city} onChange={e => setPersonalForm({ ...personalForm, city: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>District</label><input type="text" value={personalForm.district} onChange={e => setPersonalForm({ ...personalForm, district: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>State</label><input type="text" value={personalForm.state} onChange={e => setPersonalForm({ ...personalForm, state: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Country</label><input type="text" value={personalForm.country} onChange={e => setPersonalForm({ ...personalForm, country: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Pincode</label><input type="text" value={personalForm.pincode} onChange={e => setPersonalForm({ ...personalForm, pincode: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Guardian Name</label><input type="text" value={personalForm.parentGuardianName} onChange={e => setPersonalForm({ ...personalForm, parentGuardianName: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Guardian Occupation</label><input type="text" value={personalForm.parentGuardianOccupation} onChange={e => setPersonalForm({ ...personalForm, parentGuardianOccupation: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Guardian Phone</label><input type="text" value={personalForm.parentGuardianPhone} onChange={e => setPersonalForm({ ...personalForm, parentGuardianPhone: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Guardian Relationship</label><input type="text" value={personalForm.parentGuardianRelationship} onChange={e => setPersonalForm({ ...personalForm, parentGuardianRelationship: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div style={{ gridColumn: "1 / -1" }}><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Address</label><textarea rows={2} value={personalForm.address} onChange={e => setPersonalForm({ ...personalForm, address: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px", resize: "none" }} /></div>
                         </div>
                       )}
                     </div>
@@ -2129,19 +2129,19 @@ export default function CandidatesAdmin() {
                         </div>
                       ) : (
                         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Highest Qualification</label><input type="text" value={academicForm.qualification} onChange={e => setAcademicForm({ ...academicForm, qualification: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>College / Institution Name</label><input type="text" value={academicForm.collegeName} onChange={e => setAcademicForm({ ...academicForm, collegeName: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div style={{ gridColumn: "1 / -1" }}><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>College Full Address</label><textarea rows={2} placeholder="Enter college full address..." value={academicForm.collegeAddress || ""} onChange={e => setAcademicForm({ ...academicForm, collegeAddress: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px", resize: "vertical" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>University Name</label><input type="text" value={academicForm.universityName} onChange={e => setAcademicForm({ ...academicForm, universityName: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>SSLC Details / %</label><input type="text" placeholder="e.g. 88%" value={academicForm.sslcDetails} onChange={e => setAcademicForm({ ...academicForm, sslcDetails: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Plus Two Details / %</label><input type="text" placeholder="e.g. 92%" value={academicForm.plusTwoDetails} onChange={e => setAcademicForm({ ...academicForm, plusTwoDetails: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Diploma Details</label><input type="text" value={academicForm.diplomaDetails} onChange={e => setAcademicForm({ ...academicForm, diplomaDetails: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>UG Degree & Major</label><input type="text" placeholder="e.g. B.Tech Computer Science" value={academicForm.ugDetails} onChange={e => setAcademicForm({ ...academicForm, ugDetails: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>PG Degree & Major</label><input type="text" placeholder="e.g. M.Tech AI" value={academicForm.pgDetails} onChange={e => setAcademicForm({ ...academicForm, pgDetails: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Percentage (%)</label><input type="number" step="0.1" value={academicForm.academicPercentage} onChange={e => setAcademicForm({ ...academicForm, academicPercentage: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>CGPA (out of 10)</label><input type="number" step="0.01" value={academicForm.academicCgpa} onChange={e => setAcademicForm({ ...academicForm, academicCgpa: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Passing Year</label><input type="text" placeholder="e.g. 2024" value={academicForm.passingYear} onChange={e => setAcademicForm({ ...academicForm, passingYear: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Academic Status</label><select value={academicForm.academicStatus} onChange={e => setAcademicForm({ ...academicForm, academicStatus: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }}><option value="Passed Out">Passed Out</option><option value="Pursuing">Pursuing</option><option value="Discontinued">Discontinued</option></select></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Highest Qualification</label><input type="text" value={academicForm.qualification} onChange={e => setAcademicForm({ ...academicForm, qualification: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>College / Institution Name</label><input type="text" value={academicForm.collegeName} onChange={e => setAcademicForm({ ...academicForm, collegeName: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div style={{ gridColumn: "1 / -1" }}><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>College Full Address</label><textarea rows={2} placeholder="Enter college full address..." value={academicForm.collegeAddress || ""} onChange={e => setAcademicForm({ ...academicForm, collegeAddress: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px", resize: "vertical" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>University Name</label><input type="text" value={academicForm.universityName} onChange={e => setAcademicForm({ ...academicForm, universityName: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>SSLC Details / %</label><input type="text" placeholder="e.g. 88%" value={academicForm.sslcDetails} onChange={e => setAcademicForm({ ...academicForm, sslcDetails: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Plus Two Details / %</label><input type="text" placeholder="e.g. 92%" value={academicForm.plusTwoDetails} onChange={e => setAcademicForm({ ...academicForm, plusTwoDetails: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Diploma Details</label><input type="text" value={academicForm.diplomaDetails} onChange={e => setAcademicForm({ ...academicForm, diplomaDetails: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>UG Degree & Major</label><input type="text" placeholder="e.g. B.Tech Computer Science" value={academicForm.ugDetails} onChange={e => setAcademicForm({ ...academicForm, ugDetails: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>PG Degree & Major</label><input type="text" placeholder="e.g. M.Tech AI" value={academicForm.pgDetails} onChange={e => setAcademicForm({ ...academicForm, pgDetails: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Percentage (%)</label><input type="number" step="0.1" value={academicForm.academicPercentage} onChange={e => setAcademicForm({ ...academicForm, academicPercentage: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>CGPA (out of 10)</label><input type="number" step="0.01" value={academicForm.academicCgpa} onChange={e => setAcademicForm({ ...academicForm, academicCgpa: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Passing Year</label><input type="text" placeholder="e.g. 2024" value={academicForm.passingYear} onChange={e => setAcademicForm({ ...academicForm, passingYear: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Academic Status</label><select value={academicForm.academicStatus} onChange={e => setAcademicForm({ ...academicForm, academicStatus: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }}><option value="Passed Out">Passed Out</option><option value="Pursuing">Pursuing</option><option value="Discontinued">Discontinued</option></select></div>
                         </div>
                       )}
                     </div>
@@ -2191,11 +2191,11 @@ export default function CandidatesAdmin() {
                         </div>
                       ) : (
                         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Experience (Years / Level)</label><input type="text" placeholder="e.g. 2 Years / Fresher" value={professionalForm.experienceYears} onChange={e => setProfessionalForm({ ...professionalForm, experienceYears: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Company Name</label><input type="text" value={professionalForm.companyName} onChange={e => setProfessionalForm({ ...professionalForm, companyName: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>LinkedIn URL</label><input type="url" placeholder="https://linkedin.com/in/username" value={professionalForm.linkedinUrl} onChange={e => setProfessionalForm({ ...professionalForm, linkedinUrl: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Portfolio / Website URL</label><input type="url" placeholder="https://portfolio.dev" value={professionalForm.portfolioUrl} onChange={e => setProfessionalForm({ ...professionalForm, portfolioUrl: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div style={{ gridColumn: "1 / -1" }}><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Skills (Comma Separated)</label><textarea rows={2} placeholder="React, Node.js, Python..." value={professionalForm.skills} onChange={e => setProfessionalForm({ ...professionalForm, skills: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px", resize: "none" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Experience (Years / Level)</label><input type="text" placeholder="e.g. 2 Years / Fresher" value={professionalForm.experienceYears} onChange={e => setProfessionalForm({ ...professionalForm, experienceYears: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Company Name</label><input type="text" value={professionalForm.companyName} onChange={e => setProfessionalForm({ ...professionalForm, companyName: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>LinkedIn URL</label><input type="url" placeholder="https://linkedin.com/in/username" value={professionalForm.linkedinUrl} onChange={e => setProfessionalForm({ ...professionalForm, linkedinUrl: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Portfolio / Website URL</label><input type="url" placeholder="https://portfolio.dev" value={professionalForm.portfolioUrl} onChange={e => setProfessionalForm({ ...professionalForm, portfolioUrl: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div style={{ gridColumn: "1 / -1" }}><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Skills (Comma Separated)</label><textarea rows={2} placeholder="React, Node.js, Python..." value={professionalForm.skills} onChange={e => setProfessionalForm({ ...professionalForm, skills: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px", resize: "none" }} /></div>
                         </div>
                       )}
                     </div>
@@ -2398,7 +2398,7 @@ export default function CandidatesAdmin() {
                         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
                           <div>
                             <label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Program Type</label>
-                            <select value={programForm.programType} onChange={e => setProgramForm({ ...programForm, programType: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }}>
+                            <select value={programForm.programType} onChange={e => setProgramForm({ ...programForm, programType: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }}>
                               <option value="">-- Select --</option>
                               <option value="Course">Course</option>
                               <option value="Internship">Internship</option>
@@ -2429,7 +2429,7 @@ export default function CandidatesAdmin() {
                                 placeholder="Enter custom course name..."
                                 value={programForm.courseApplied || ""}
                                 onChange={(e) => setProgramForm({ ...programForm, courseApplied: e.target.value })}
-                                style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }}
+                                style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }}
                               />
                             ) : (
                               <select
@@ -2442,7 +2442,7 @@ export default function CandidatesAdmin() {
                                     setProgramForm({ ...programForm, courseApplied: val });
                                   }
                                 }}
-                                style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }}
+                                style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }}
                               >
                                 <option value="">-- Select Course --</option>
                                 {coursesList.map((c) => (
@@ -2457,8 +2457,8 @@ export default function CandidatesAdmin() {
                           </div>
                           {programForm.programType !== "Webinar" && (
                             <>
-                              <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Batch Name</label><input type="text" placeholder="e.g. Batch #2026-A" value={programForm.batchName} onChange={e => setProgramForm({ ...programForm, batchName: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                              <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Trainer Name</label><input type="text" value={programForm.trainerName} onChange={e => setProgramForm({ ...programForm, trainerName: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
+                              <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Batch Name</label><input type="text" placeholder="e.g. Batch #2026-A" value={programForm.batchName} onChange={e => setProgramForm({ ...programForm, batchName: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                              <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Trainer Name</label><input type="text" value={programForm.trainerName} onChange={e => setProgramForm({ ...programForm, trainerName: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
                             </>
                           )}
                           <div>
@@ -2476,25 +2476,25 @@ export default function CandidatesAdmin() {
                                   ...(programForm.programType === "Webinar" ? { completedAt: val } : {})
                                 });
                               }}
-                              style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }}
+                              style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }}
                             />
                           </div>
                           {programForm.programType !== "Webinar" && (
                             <>
-                              <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Completion Date</label><input type="date" value={programForm.completedAt} onChange={e => setProgramForm({ ...programForm, completedAt: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                              <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Duration</label><input type="text" placeholder="e.g. 3 Months, 5 Hours" value={programForm.courseDuration} onChange={e => setProgramForm({ ...programForm, courseDuration: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
+                              <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Completion Date</label><input type="date" value={programForm.completedAt} onChange={e => setProgramForm({ ...programForm, completedAt: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                              <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Duration</label><input type="text" placeholder="e.g. 3 Months, 5 Hours" value={programForm.courseDuration} onChange={e => setProgramForm({ ...programForm, courseDuration: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
                             </>
                           )}
                           <div>
                             <label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Mode of Learning</label>
-                            <select value={programForm.modeOfLearning} onChange={e => setProgramForm({ ...programForm, modeOfLearning: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }}>
+                            <select value={programForm.modeOfLearning} onChange={e => setProgramForm({ ...programForm, modeOfLearning: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }}>
                               <option value="Offline">Offline</option>
                               <option value="Online">Online</option>
                               <option value="Hybrid">Hybrid</option>
                             </select>
                           </div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>In Association With</label><input type="text" placeholder="e.g. Younus College of Engineering" value={programForm.trainingLocation} onChange={e => setProgramForm({ ...programForm, trainingLocation: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Topics Covered</label><input type="text" placeholder="e.g. Artificial Intelligence, Agentic Systems" value={programForm.programmeDomain} onChange={e => setProgramForm({ ...programForm, programmeDomain: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>In Association With</label><input type="text" placeholder="e.g. Younus College of Engineering" value={programForm.trainingLocation} onChange={e => setProgramForm({ ...programForm, trainingLocation: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Topics Covered</label><input type="text" placeholder="e.g. Artificial Intelligence, Agentic Systems" value={programForm.programmeDomain} onChange={e => setProgramForm({ ...programForm, programmeDomain: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
                         </div>
                       )}
                     </div>
@@ -2873,18 +2873,18 @@ export default function CandidatesAdmin() {
                       ) : (
                         <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
-                            <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Standard Course Fee (₹)</label><input type="number" min="0" value={feeForm.standardCourseFee} onChange={e => setFeeForm({ ...feeForm, standardCourseFee: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                            <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Scholarship Amount (₹)</label><input type="number" min="0" value={feeForm.scholarshipAmount} onChange={e => setFeeForm({ ...feeForm, scholarshipAmount: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                            <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Special Discount (₹)</label><input type="number" min="0" value={feeForm.specialDiscount} onChange={e => setFeeForm({ ...feeForm, specialDiscount: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                            <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Corporate Discount (₹)</label><input type="number" min="0" value={feeForm.corporateDiscount} onChange={e => setFeeForm({ ...feeForm, corporateDiscount: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                            <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Promo Discount (₹)</label><input type="number" min="0" value={feeForm.promoDiscount} onChange={e => setFeeForm({ ...feeForm, promoDiscount: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                            <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>GST (%)</label><input type="number" min="0" max="100" value={feeForm.gstPercentage} onChange={e => setFeeForm({ ...feeForm, gstPercentage: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                            <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Convenience Fee (₹)</label><input type="number" min="0" value={feeForm.convenienceFee} onChange={e => setFeeForm({ ...feeForm, convenienceFee: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                            <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Booking Amount (₹)</label><input type="number" min="0" value={feeForm.bookingAmount} onChange={e => setFeeForm({ ...feeForm, bookingAmount: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                            <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Admission Fee Amount (₹)</label><input type="number" min="0" value={feeForm.admissionFeeAmount} onChange={e => setFeeForm({ ...feeForm, admissionFeeAmount: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
-                            <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Offer Expiry Date</label><input type="date" value={feeForm.offerExpiryDate} onChange={e => setFeeForm({ ...feeForm, offerExpiryDate: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px" }} /></div>
+                            <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Standard Course Fee (₹)</label><input type="number" min="0" value={feeForm.standardCourseFee} onChange={e => setFeeForm({ ...feeForm, standardCourseFee: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                            <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Scholarship Amount (₹)</label><input type="number" min="0" value={feeForm.scholarshipAmount} onChange={e => setFeeForm({ ...feeForm, scholarshipAmount: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                            <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Special Discount (₹)</label><input type="number" min="0" value={feeForm.specialDiscount} onChange={e => setFeeForm({ ...feeForm, specialDiscount: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                            <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Corporate Discount (₹)</label><input type="number" min="0" value={feeForm.corporateDiscount} onChange={e => setFeeForm({ ...feeForm, corporateDiscount: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                            <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Promo Discount (₹)</label><input type="number" min="0" value={feeForm.promoDiscount} onChange={e => setFeeForm({ ...feeForm, promoDiscount: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                            <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>GST (%)</label><input type="number" min="0" max="100" value={feeForm.gstPercentage} onChange={e => setFeeForm({ ...feeForm, gstPercentage: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                            <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Convenience Fee (₹)</label><input type="number" min="0" value={feeForm.convenienceFee} onChange={e => setFeeForm({ ...feeForm, convenienceFee: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                            <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Booking Amount (₹)</label><input type="number" min="0" value={feeForm.bookingAmount} onChange={e => setFeeForm({ ...feeForm, bookingAmount: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                            <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Admission Fee Amount (₹)</label><input type="number" min="0" value={feeForm.admissionFeeAmount} onChange={e => setFeeForm({ ...feeForm, admissionFeeAmount: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                            <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Offer Expiry Date</label><input type="date" value={feeForm.offerExpiryDate} onChange={e => setFeeForm({ ...feeForm, offerExpiryDate: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
                           </div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Offer Remarks</label><textarea rows={2} value={feeForm.offerRemarks} onChange={e => setFeeForm({ ...feeForm, offerRemarks: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#1e293b", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", color: "#fff", fontSize: "13px", resize: "none" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Offer Remarks</label><textarea rows={2} value={feeForm.offerRemarks} onChange={e => setFeeForm({ ...feeForm, offerRemarks: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px", resize: "none" }} /></div>
                           <div style={{ display: "flex", gap: "20px", alignItems: "center", margin: "5px 0" }}>
                             <label style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "13px", color: "#fff", cursor: "pointer" }}>
                               <input type="checkbox" checked={feeForm.admissionFeePaid} onChange={e => setFeeForm({ ...feeForm, admissionFeePaid: e.target.checked })} />
@@ -3221,16 +3221,16 @@ export default function CandidatesAdmin() {
           <div
             onClick={(e) => e.stopPropagation()}
             style={{
-              background: '#1e293b',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
+              background: '#ffffff',
+              border: '1px solid #e2e8f0',
               borderRadius: '16px',
               padding: '24px',
               maxWidth: '540px',
               width: '100%',
               maxHeight: '90vh',
               overflowY: 'auto',
-              boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4)',
-              color: '#fff'
+              boxShadow: '0 20px 25px -5px rgba(0, 25, 67, 0.15), 0 10px 10px -5px rgba(0, 25, 67, 0.08)',
+              color: '#0f172a'
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', marginBottom: '8px' }}>
@@ -3241,7 +3241,7 @@ export default function CandidatesAdmin() {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                color: '#10b981'
+                color: '#059669'
               }}>
                 <span>📄</span>
                 Generate Confirmation Letter
@@ -3255,9 +3255,9 @@ export default function CandidatesAdmin() {
                   width: '32px',
                   height: '32px',
                   borderRadius: '50%',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  background: 'rgba(255, 255, 255, 0.08)',
-                  color: '#e2e8f0',
+                  border: '1px solid #cbd5e1',
+                  background: '#f8fafc',
+                  color: '#475569',
                   fontSize: '18px',
                   lineHeight: 1,
                   display: 'flex',
@@ -3270,54 +3270,54 @@ export default function CandidatesAdmin() {
                 ×
               </button>
             </div>
-            <p style={{ margin: '0 0 18px 0', fontSize: '13px', color: '#94a3b8' }}>
-              Pre-filled for <strong style={{ color: '#fff' }}>{selectedCandidate.fullName}</strong> ({selectedCandidate.applicationNumber}).
+            <p style={{ margin: '0 0 18px 0', fontSize: '13px', color: '#64748b' }}>
+              Pre-filled for <strong style={{ color: '#0f172a' }}>{selectedCandidate.fullName}</strong> ({selectedCandidate.applicationNumber}).
             </p>
 
             <form onSubmit={handleGenerateConfirmationLetter} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <div>
-                <label style={{ fontSize: '12px', color: '#34d399', fontWeight: 700, marginBottom: '4px', display: 'block' }}>Addressed To</label>
+                <label style={{ fontSize: '12px', color: '#059669', fontWeight: 700, marginBottom: '4px', display: 'block' }}>Addressed To</label>
                 <input
                   type="text"
                   value={confirmationForm.addressedTo}
                   onChange={e => setConfirmationForm({ ...confirmationForm, addressedTo: e.target.value })}
-                  style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: 'rgba(16, 185, 129, 0.1)', border: '1.5px solid rgba(52, 211, 153, 0.75)', boxShadow: '0 0 0 2px rgba(16, 185, 129, 0.14)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
+                  style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: 'rgba(16, 185, 129, 0.08)', border: '1.5px solid rgba(16, 185, 129, 0.65)', boxShadow: '0 0 0 2px rgba(16, 185, 129, 0.12)', borderRadius: '8px', color: '#0f172a', fontSize: '13px' }}
                 />
               </div>
 
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
-                  <label style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600 }}>College Name</label>
-                  <span style={{ fontSize: '10px', color: '#94a3b8', background: 'rgba(148, 163, 184, 0.14)', padding: '1px 6px', borderRadius: '999px' }}>Auto-filled</span>
+                  <label style={{ fontSize: '12px', color: '#64748b', fontWeight: 600 }}>College Name</label>
+                  <span style={{ fontSize: '10px', color: '#64748b', background: '#f1f5f9', padding: '1px 6px', borderRadius: '999px' }}>Auto-filled</span>
                 </div>
                 <input
                   type="text"
                   value={confirmationForm.collegeName}
                   onChange={e => setConfirmationForm({ ...confirmationForm, collegeName: e.target.value })}
-                  style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
+                  style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '8px', color: '#0f172a', fontSize: '13px' }}
                 />
               </div>
 
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
-                  <label style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600 }}>College Full Address</label>
-                  <span style={{ fontSize: '10px', color: '#94a3b8', background: 'rgba(148, 163, 184, 0.14)', padding: '1px 6px', borderRadius: '999px' }}>Auto-filled</span>
+                  <label style={{ fontSize: '12px', color: '#64748b', fontWeight: 600 }}>College Full Address</label>
+                  <span style={{ fontSize: '10px', color: '#64748b', background: '#f1f5f9', padding: '1px 6px', borderRadius: '999px' }}>Auto-filled</span>
                 </div>
                 <textarea
                   rows={2}
                   value={confirmationForm.collegeAddress}
                   onChange={e => setConfirmationForm({ ...confirmationForm, collegeAddress: e.target.value })}
-                  style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#0f172a', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '8px', color: '#fff', fontSize: '13px', resize: 'vertical' }}
+                  style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '8px', color: '#0f172a', fontSize: '13px', resize: 'vertical' }}
                 />
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                 <div>
-                  <label style={{ fontSize: '12px', color: '#34d399', fontWeight: 700, marginBottom: '4px', display: 'block' }}>Mode</label>
+                  <label style={{ fontSize: '12px', color: '#059669', fontWeight: 700, marginBottom: '4px', display: 'block' }}>Mode</label>
                   <select
                     value={confirmationForm.mode}
                     onChange={e => setConfirmationForm({ ...confirmationForm, mode: e.target.value })}
-                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: 'rgba(16, 185, 129, 0.1)', border: '1.5px solid rgba(52, 211, 153, 0.75)', boxShadow: '0 0 0 2px rgba(16, 185, 129, 0.14)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
+                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: 'rgba(16, 185, 129, 0.08)', border: '1.5px solid rgba(16, 185, 129, 0.65)', boxShadow: '0 0 0 2px rgba(16, 185, 129, 0.12)', borderRadius: '8px', color: '#0f172a', fontSize: '13px' }}
                   >
                     <option value="Offline">Offline</option>
                     <option value="Online">Online</option>
@@ -3325,47 +3325,47 @@ export default function CandidatesAdmin() {
                   </select>
                 </div>
                 <div>
-                  <label style={{ fontSize: '12px', color: '#34d399', fontWeight: 700, marginBottom: '4px', display: 'block' }}>Duration</label>
+                  <label style={{ fontSize: '12px', color: '#059669', fontWeight: 700, marginBottom: '4px', display: 'block' }}>Duration</label>
                   <input
                     type="text"
                     value={confirmationForm.duration}
                     onChange={e => setConfirmationForm({ ...confirmationForm, duration: e.target.value })}
                     placeholder="e.g. 6-8 Weeks"
-                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: 'rgba(16, 185, 129, 0.1)', border: '1.5px solid rgba(52, 211, 153, 0.75)', boxShadow: '0 0 0 2px rgba(16, 185, 129, 0.14)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
+                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: 'rgba(16, 185, 129, 0.08)', border: '1.5px solid rgba(16, 185, 129, 0.65)', boxShadow: '0 0 0 2px rgba(16, 185, 129, 0.12)', borderRadius: '8px', color: '#0f172a', fontSize: '13px' }}
                   />
                 </div>
               </div>
 
               <div>
-                <label style={{ fontSize: '12px', color: '#34d399', fontWeight: 700, marginBottom: '4px', display: 'block' }}>Domain(s)</label>
+                <label style={{ fontSize: '12px', color: '#059669', fontWeight: 700, marginBottom: '4px', display: 'block' }}>Domain(s)</label>
                 <input
                   type="text"
                   value={confirmationForm.domain}
                   onChange={e => setConfirmationForm({ ...confirmationForm, domain: e.target.value })}
                   placeholder="e.g. AI & Machine Learning"
-                  style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: 'rgba(16, 185, 129, 0.1)', border: '1.5px solid rgba(52, 211, 153, 0.75)', boxShadow: '0 0 0 2px rgba(16, 185, 129, 0.14)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
+                  style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: 'rgba(16, 185, 129, 0.08)', border: '1.5px solid rgba(16, 185, 129, 0.65)', boxShadow: '0 0 0 2px rgba(16, 185, 129, 0.12)', borderRadius: '8px', color: '#0f172a', fontSize: '13px' }}
                 />
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                 <div>
-                  <label style={{ fontSize: '12px', color: '#34d399', fontWeight: 700, marginBottom: '4px', display: 'block' }}>Tentative Start Date</label>
+                  <label style={{ fontSize: '12px', color: '#059669', fontWeight: 700, marginBottom: '4px', display: 'block' }}>Tentative Start Date</label>
                   <input
                     type="text"
                     value={confirmationForm.startDate}
                     onChange={e => setConfirmationForm({ ...confirmationForm, startDate: e.target.value })}
                     placeholder="e.g. 01 April 2026"
-                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: 'rgba(16, 185, 129, 0.1)', border: '1.5px solid rgba(52, 211, 153, 0.75)', boxShadow: '0 0 0 2px rgba(16, 185, 129, 0.14)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
+                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: 'rgba(16, 185, 129, 0.08)', border: '1.5px solid rgba(16, 185, 129, 0.65)', boxShadow: '0 0 0 2px rgba(16, 185, 129, 0.12)', borderRadius: '8px', color: '#0f172a', fontSize: '13px' }}
                   />
                 </div>
                 <div>
-                  <label style={{ fontSize: '12px', color: '#34d399', fontWeight: 700, marginBottom: '4px', display: 'block' }}>Issue Date</label>
+                  <label style={{ fontSize: '12px', color: '#059669', fontWeight: 700, marginBottom: '4px', display: 'block' }}>Issue Date</label>
                   <input
                     type="text"
                     value={confirmationForm.issueDate}
                     onChange={e => setConfirmationForm({ ...confirmationForm, issueDate: e.target.value })}
                     placeholder="e.g. 29 December 2026"
-                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: 'rgba(16, 185, 129, 0.1)', border: '1.5px solid rgba(52, 211, 153, 0.75)', boxShadow: '0 0 0 2px rgba(16, 185, 129, 0.14)', borderRadius: '8px', color: '#fff', fontSize: '13px' }}
+                    style={{ width: '100%', boxSizing: 'border-box', padding: '9px 12px', background: 'rgba(16, 185, 129, 0.08)', border: '1.5px solid rgba(16, 185, 129, 0.65)', boxShadow: '0 0 0 2px rgba(16, 185, 129, 0.12)', borderRadius: '8px', color: '#0f172a', fontSize: '13px' }}
                   />
                 </div>
               </div>
@@ -3378,9 +3378,9 @@ export default function CandidatesAdmin() {
                   style={{
                     padding: '9px 16px',
                     borderRadius: '8px',
-                    border: '1px solid rgba(255,255,255,0.15)',
-                    background: 'transparent',
-                    color: '#cbd5e1',
+                    border: '1px solid #cbd5e1',
+                    background: '#f8fafc',
+                    color: '#475569',
                     fontSize: '13px',
                     fontWeight: 600,
                     cursor: 'pointer'
@@ -3428,14 +3428,14 @@ export default function CandidatesAdmin() {
           padding: '20px'
         }}>
           <div style={{
-            background: '#1e293b',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
+            background: '#ffffff',
+            border: '1px solid #e2e8f0',
             borderRadius: '16px',
             padding: '24px',
             maxWidth: '480px',
             width: '100%',
-            boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4)',
-            color: '#fff'
+            boxShadow: '0 20px 25px -5px rgba(0, 25, 67, 0.15), 0 10px 10px -5px rgba(0, 25, 67, 0.08)',
+            color: '#0f172a'
           }}>
             <h3 style={{
               margin: '0 0 16px 0',
@@ -3444,19 +3444,19 @@ export default function CandidatesAdmin() {
               display: 'flex',
               alignItems: 'center',
               gap: '8px',
-              color: '#8b5cf6'
+              color: '#7c3aed'
             }}>
               <span>📚</span>
               Add Additional Course
             </h3>
 
-            <p style={{ margin: '0 0 16px 0', fontSize: '13px', color: '#94a3b8', lineHeight: '1.5' }}>
-              Enroll <strong style={{ color: '#fff' }}>{selectedCandidate?.fullName}</strong> in an additional course.
+            <p style={{ margin: '0 0 16px 0', fontSize: '13px', color: '#64748b', lineHeight: '1.5' }}>
+              Enroll <strong style={{ color: '#0f172a' }}>{selectedCandidate?.fullName}</strong> in an additional course.
               Personal information will be reused from the existing profile.
             </p>
 
             <div style={{ marginBottom: '16px' }}>
-              <label style={{ fontSize: '12px', color: '#64748b', fontWeight: '600', marginBottom: '6px', display: 'block' }}>
+              <label style={{ fontSize: '12px', color: '#475569', fontWeight: '600', marginBottom: '6px', display: 'block' }}>
                 Select Course / Program
               </label>
               <select
@@ -3466,10 +3466,10 @@ export default function CandidatesAdmin() {
                   width: '100%',
                   boxSizing: 'border-box',
                   padding: '10px 12px',
-                  background: '#0f172a',
-                  border: '1px solid rgba(255,255,255,0.15)',
+                  background: '#f8fafc',
+                  border: '1px solid #cbd5e1',
                   borderRadius: '8px',
-                  color: '#fff',
+                  color: '#0f172a',
                   fontSize: '14px',
                 }}
               >
@@ -3622,28 +3622,29 @@ const renderDocLink = (label: string, url?: string) => {
 // -------------------------------------------------------------
 const styles: Record<string, React.CSSProperties> = {
   adminContainer: {
-    padding: "20px",
-    background: "#0f172a",
-    color: "#f8fafc",
+    padding: "4px 0 24px",
+    background: "transparent",
+    color: "#0f172a",
     fontFamily: "'Outfit', 'Inter', sans-serif",
-    minHeight: "100vh",
+    minHeight: "calc(100vh - 100px)",
   },
   topHeader: {
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: "24px",
-    borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
+    marginBottom: "20px",
+    borderBottom: "1px solid #e2e8f0",
     paddingBottom: "16px",
   },
   tabButtons: {
     display: "flex",
-    gap: "12px",
+    gap: "10px",
+    flexWrap: "wrap",
   },
   tabBtn: {
-    background: "transparent",
-    border: "1px solid rgba(255, 255, 255, 0.15)",
-    color: "#94a3b8",
+    background: "#ffffff",
+    border: "1px solid #cbd5e1",
+    color: "#475569",
     padding: "10px 18px",
     borderRadius: "10px",
     fontSize: "14px",
@@ -3652,22 +3653,23 @@ const styles: Record<string, React.CSSProperties> = {
     transition: "all 0.2s ease",
   },
   activeTabBtn: {
-    background: "#3b82f6",
-    borderColor: "#3b82f6",
+    background: "#001943",
+    borderColor: "#001943",
     color: "#ffffff",
   },
   notificationWrapper: {
     position: "relative",
   },
   notifBtn: {
-    background: "rgba(255, 255, 255, 0.05)",
-    border: "1px solid rgba(255,255,255,0.08)",
-    color: "white",
+    background: "#ffffff",
+    border: "1px solid #cbd5e1",
+    color: "#0f172a",
     fontSize: "20px",
     padding: "10px",
     borderRadius: "50%",
     cursor: "pointer",
     position: "relative",
+    boxShadow: "0 2px 6px rgba(0, 25, 67, 0.05)",
   },
   badge: {
     position: "absolute",
@@ -3686,26 +3688,27 @@ const styles: Record<string, React.CSSProperties> = {
     top: "48px",
     width: "360px",
     maxHeight: "450px",
-    background: "#1e293b",
-    border: "1px solid rgba(255, 255, 255, 0.12)",
+    background: "#ffffff",
+    border: "1px solid #e2e8f0",
     borderRadius: "14px",
-    boxShadow: "0 10px 25px rgba(0,0,0,0.5)",
+    boxShadow: "0 12px 28px rgba(0, 25, 67, 0.14)",
     zIndex: 999,
     display: "flex",
     flexDirection: "column",
   },
   notifHeader: {
     padding: "12px 16px",
-    borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
+    borderBottom: "1px solid #e2e8f0",
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
     fontSize: "14px",
+    color: "#0f172a",
   },
   markReadBtn: {
     background: "transparent",
     border: "none",
-    color: "#3b82f6",
+    color: "#0052fe",
     fontSize: "12px",
     cursor: "pointer",
   },
@@ -3721,17 +3724,17 @@ const styles: Record<string, React.CSSProperties> = {
   },
   notifItem: {
     padding: "12px 16px",
-    borderBottom: "1px solid rgba(255, 255, 255, 0.05)",
+    borderBottom: "1px solid #f1f5f9",
     transition: "background-color 0.2s",
   },
   notifTitle: {
     fontWeight: "600",
     fontSize: "13px",
-    color: "#3b82f6",
+    color: "#0052fe",
   },
   notifMessage: {
     fontSize: "12px",
-    color: "#cbd5e1",
+    color: "#475569",
     marginTop: "4px",
   },
   notifTime: {
@@ -3756,28 +3759,29 @@ const styles: Record<string, React.CSSProperties> = {
     gap: "12px",
     alignItems: "center",
     marginBottom: "20px",
-    background: "rgba(255, 255, 255, 0.02)",
+    background: "#ffffff",
     padding: "16px",
     borderRadius: "14px",
-    border: "1px solid rgba(255, 255, 255, 0.05)",
+    border: "1px solid #e2e8f0",
+    boxShadow: "0 2px 10px rgba(0, 25, 67, 0.03)",
   },
   searchInput: {
     flex: 1,
     minWidth: "220px",
-    background: "rgba(255, 255, 255, 0.05)",
-    border: "1px solid rgba(255, 255, 255, 0.1)",
+    background: "#f8fafc",
+    border: "1px solid #cbd5e1",
     borderRadius: "8px",
     padding: "10px 14px",
-    color: "#f8fafc",
+    color: "#0f172a",
     fontSize: "14px",
     outline: "none",
   },
   selectInput: {
-    background: "#1e293b",
-    border: "1px solid rgba(255, 255, 255, 0.1)",
+    background: "#f8fafc",
+    border: "1px solid #cbd5e1",
     borderRadius: "8px",
     padding: "10px 14px",
-    color: "#f8fafc",
+    color: "#0f172a",
     fontSize: "14px",
     outline: "none",
     cursor: "pointer",
@@ -3791,33 +3795,34 @@ const styles: Record<string, React.CSSProperties> = {
     gap: "8px",
   },
   dateInput: {
-    background: "rgba(255, 255, 255, 0.05)",
-    border: "1px solid rgba(255, 255, 255, 0.1)",
+    background: "#f8fafc",
+    border: "1px solid #cbd5e1",
     borderRadius: "8px",
     padding: "8px 12px",
-    color: "#f8fafc",
+    color: "#0f172a",
     fontSize: "13px",
     outline: "none",
   },
   loader: {
     textAlign: "center",
     padding: "40px",
-    color: "#94a3b8",
+    color: "#64748b",
   },
   emptyState: {
     textAlign: "center",
     padding: "40px",
     color: "#64748b",
-    background: "rgba(255, 255, 255, 0.01)",
+    background: "#ffffff",
     borderRadius: "12px",
-    border: "1px dashed rgba(255, 255, 255, 0.08)",
+    border: "1px dashed #cbd5e1",
   },
   tableContainer: {
-    background: "rgba(255, 255, 255, 0.02)",
-    border: "1px solid rgba(255, 255, 255, 0.06)",
+    background: "#ffffff",
+    border: "1px solid #e2e8f0",
     borderRadius: "14px",
     overflowX: "auto",
     display: "block",
+    boxShadow: "0 4px 16px rgba(0, 25, 67, 0.04)",
   },
   table: {
     width: "100%",
@@ -3826,7 +3831,7 @@ const styles: Record<string, React.CSSProperties> = {
     fontSize: "14px",
   },
   tr: {
-    borderBottom: "1px solid rgba(255, 255, 255, 0.04)",
+    borderBottom: "1px solid #f1f5f9",
     cursor: "pointer",
     transition: "background-color 0.2s",
   },
@@ -3850,14 +3855,15 @@ const styles: Record<string, React.CSSProperties> = {
     gap: "16px",
   },
   mobileCard: {
-    background: "rgba(255, 255, 255, 0.02)",
-    border: "1px solid rgba(255, 255, 255, 0.08)",
+    background: "#ffffff",
+    border: "1px solid #e2e8f0",
     borderRadius: "14px",
     padding: "16px",
     display: "flex",
     flexDirection: "column",
     gap: "10px",
     cursor: "pointer",
+    boxShadow: "0 2px 8px rgba(0, 25, 67, 0.03)",
   },
   cardHeader: {
     display: "flex",
@@ -3866,25 +3872,26 @@ const styles: Record<string, React.CSSProperties> = {
   },
   cardAppNum: {
     fontWeight: "700",
-    color: "#3b82f6",
+    color: "#0052fe",
   },
   cardName: {
     fontSize: "16px",
     fontWeight: "600",
+    color: "#0f172a",
   },
   cardInfo: {
     fontSize: "13px",
-    color: "#94a3b8",
+    color: "#64748b",
   },
   cardCourse: {
     fontSize: "14px",
-    color: "#3b82f6",
+    color: "#0052fe",
   },
   cardFooter: {
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
-    borderTop: "1px solid rgba(255,255,255,0.05)",
+    borderTop: "1px solid #f1f5f9",
     paddingTop: "10px",
   },
   cardDate: {
@@ -3898,9 +3905,9 @@ const styles: Record<string, React.CSSProperties> = {
     marginTop: "20px",
   },
   pageBtn: {
-    background: "rgba(255, 255, 255, 0.05)",
-    border: "1px solid rgba(255, 255, 255, 0.1)",
-    color: "white",
+    background: "#ffffff",
+    border: "1px solid #cbd5e1",
+    color: "#0f172a",
     padding: "8px 16px",
     borderRadius: "8px",
     fontSize: "13px",
@@ -3908,23 +3915,23 @@ const styles: Record<string, React.CSSProperties> = {
   },
   pageLabel: {
     fontSize: "13px",
-    color: "#94a3b8",
+    color: "#64748b",
   },
   drawer: {
     width: "420px",
-    background: "#1e293b",
-    borderLeft: "1px solid rgba(255, 255, 255, 0.1)",
+    background: "#ffffff",
+    borderLeft: "1px solid #e2e8f0",
     height: "calc(100vh - 100px)",
     position: "sticky",
     top: "80px",
     borderRadius: "16px",
     display: "flex",
     flexDirection: "column",
-    boxShadow: "-10px 0 30px rgba(0,0,0,0.5)",
+    boxShadow: "-10px 0 30px rgba(0, 25, 67, 0.08)",
   },
   drawerHeader: {
     padding: "16px 20px",
-    borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
+    borderBottom: "1px solid #e2e8f0",
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
@@ -3940,7 +3947,7 @@ const styles: Record<string, React.CSSProperties> = {
   drawerLoader: {
     padding: "40px",
     textAlign: "center",
-    color: "#94a3b8",
+    color: "#64748b",
   },
   drawerContent: {
     overflowY: "auto",
@@ -3951,19 +3958,19 @@ const styles: Record<string, React.CSSProperties> = {
     flex: 1,
   },
   drawerCard: {
-    background: "rgba(255, 255, 255, 0.02)",
-    border: "1px solid rgba(255, 255, 255, 0.06)",
+    background: "#f8fafc",
+    border: "1px solid #e2e8f0",
     borderRadius: "12px",
     padding: "16px",
   },
   appRef: {
     fontSize: "15px",
-    color: "#cbd5e1",
+    color: "#334155",
   },
   cardHeaderTitle: {
     fontSize: "14px",
     fontWeight: "700",
-    color: "#3b82f6",
+    color: "#001943",
     margin: "0 0 12px 0",
     textTransform: "uppercase",
   },
@@ -3972,7 +3979,7 @@ const styles: Record<string, React.CSSProperties> = {
     gridTemplateColumns: "1fr",
     gap: "10px",
     fontSize: "13px",
-    color: "#cbd5e1",
+    color: "#334155",
   },
   docChecklist: {
     display: "flex",
@@ -3986,7 +3993,7 @@ const styles: Record<string, React.CSSProperties> = {
     fontSize: "13px",
   },
   viewLink: {
-    color: "#3b82f6",
+    color: "#0052fe",
     textDecoration: "none",
     fontSize: "12px",
     fontWeight: "600",
@@ -3997,16 +4004,16 @@ const styles: Record<string, React.CSSProperties> = {
     gap: "10px",
   },
   remarksInput: {
-    background: "rgba(255, 255, 255, 0.05)",
-    border: "1px solid rgba(255, 255, 255, 0.1)",
+    background: "#f8fafc",
+    border: "1px solid #cbd5e1",
     borderRadius: "8px",
     padding: "10px 14px",
-    color: "#f8fafc",
+    color: "#0f172a",
     fontSize: "13px",
     outline: "none",
   },
   actionBtn: {
-    background: "#3b82f6",
+    background: "#0052fe",
     border: "none",
     color: "white",
     padding: "10px 16px",
@@ -4023,11 +4030,11 @@ const styles: Record<string, React.CSSProperties> = {
     marginBottom: "16px",
   },
   textareaInput: {
-    background: "rgba(255, 255, 255, 0.05)",
-    border: "1px solid rgba(255, 255, 255, 0.1)",
+    background: "#f8fafc",
+    border: "1px solid #cbd5e1",
     borderRadius: "8px",
     padding: "10px 14px",
-    color: "#f8fafc",
+    color: "#0f172a",
     fontSize: "13px",
     outline: "none",
     resize: "none",
@@ -4038,8 +4045,8 @@ const styles: Record<string, React.CSSProperties> = {
     gap: "12px",
   },
   noteItem: {
-    background: "rgba(255, 255, 255, 0.01)",
-    border: "1px solid rgba(255, 255, 255, 0.04)",
+    background: "#f8fafc",
+    border: "1px solid #e2e8f0",
     borderRadius: "8px",
     padding: "10px 12px",
   },
@@ -4052,17 +4059,17 @@ const styles: Record<string, React.CSSProperties> = {
   },
   noteBody: {
     fontSize: "13px",
-    color: "#cbd5e1",
+    color: "#334155",
     whiteSpace: "pre-line",
   },
   formInput: {
     width: "100%",
     boxSizing: "border-box",
     padding: "8px 12px",
-    background: "#1e293b",
-    border: "1px solid rgba(255, 255, 255, 0.1)",
+    background: "#f8fafc",
+    border: "1px solid #cbd5e1",
     borderRadius: "6px",
-    color: "#fff",
+    color: "#0f172a",
     fontSize: "13px",
     outline: "none",
   },
