@@ -153,13 +153,12 @@
               0 0 0 1px rgba(0, 82, 254, 0.08);
 }
 
-/* Top Gradient Banner */
+/* Top Banner — matches Navbar deep navy (#001943) */
 .placed-card-banner {
   width: 100%;
   height: 76px;
   padding: 12px 14px;
-  background: radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.35), transparent 55%),
-              linear-gradient(135deg, #001943 0%, #003594 55%, #0052fe 100%);
+  background: rgba(0, 25, 67, 0.94);
   display: flex;
   justify-content: flex-end;
   align-items: flex-start;
@@ -225,13 +224,13 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: #0052fe;
+  background: rgba(0, 25, 67, 0.94);
   color: #ffffff;
   border: 2px solid #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 10px rgba(0, 82, 254, 0.35);
+  box-shadow: 0 4px 10px rgba(0, 25, 67, 0.3);
 }
 
 .placed-verified-badge .material-symbols-outlined {
