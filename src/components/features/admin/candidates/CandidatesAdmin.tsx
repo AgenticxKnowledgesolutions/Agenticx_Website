@@ -53,6 +53,7 @@ export default function CandidatesAdmin() {
   const [selectedCandidateId, setSelectedCandidateId] = useState<string | null>(null);
   const [selectedCandidate, setSelectedCandidate] = useState<Candidate | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
+  const [detailTab, setDetailTab] = useState<"overview" | "academic" | "documents" | "fees">("overview");
 
   // Note/Status actions
   const [statusUpdateVal, setStatusUpdateVal] = useState("");
@@ -1584,13 +1585,48 @@ export default function CandidatesAdmin() {
                             />
                           </th>
                           <th>App Number</th>
-                          <th>Full Name</th>
-                          <th>Course</th>
-                          <th>Program</th>
-                          <th>Status</th>
-                          <th>Documents</th>
-                          <th>Source</th>
-                          <th>Created</th>
+                          <th>
+                            <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                              <span className="material-symbols-outlined" style={{ fontSize: "16px", opacity: 0.85 }}>person</span>
+                              Full Name
+                            </span>
+                          </th>
+                          <th>
+                            <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                              <span className="material-symbols-outlined" style={{ fontSize: "16px", opacity: 0.85 }}>school</span>
+                              Course
+                            </span>
+                          </th>
+                          <th>
+                            <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                              <span className="material-symbols-outlined" style={{ fontSize: "16px", opacity: 0.85 }}>layers</span>
+                              Program
+                            </span>
+                          </th>
+                          <th>
+                            <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                              <span className="material-symbols-outlined" style={{ fontSize: "16px", opacity: 0.85 }}>monitoring</span>
+                              Status
+                            </span>
+                          </th>
+                          <th>
+                            <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                              <span className="material-symbols-outlined" style={{ fontSize: "16px", opacity: 0.85 }}>description</span>
+                              Documents
+                            </span>
+                          </th>
+                          <th>
+                            <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                              <span className="material-symbols-outlined" style={{ fontSize: "16px", opacity: 0.85 }}>language</span>
+                              Source
+                            </span>
+                          </th>
+                          <th>
+                            <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                              <span className="material-symbols-outlined" style={{ fontSize: "16px", opacity: 0.85 }}>calendar_today</span>
+                              Created
+                            </span>
+                          </th>
                         </tr>
                       </thead>
                       <tbody>
@@ -1614,7 +1650,7 @@ export default function CandidatesAdmin() {
                                   style={{ cursor: "pointer", width: "16px", height: "16px" }}
                                 />
                               </td>
-                              <td style={{ fontWeight: "600", color: "#3b82f6" }}>
+                              <td style={{ fontWeight: "600", color: "#3b82f6", whiteSpace: "nowrap" }}>
                                 <div>
                                   <div>{c.applicationNumber}</div>
 
@@ -1622,7 +1658,7 @@ export default function CandidatesAdmin() {
                                     <div
                                       style={{
                                         fontSize: "11px",
-                                        color: "#94a3b8",
+                                        color: "#64748b",
                                         marginTop: "4px",
                                         fontWeight: "400",
                                         whiteSpace: "nowrap",
@@ -1634,40 +1670,110 @@ export default function CandidatesAdmin() {
                                 </div>
                               </td>
                               <td>
-                                <div style={{ fontWeight: "500" }}>{c.fullName}</div>
-                                <div style={{ fontSize: "12px", color: "#64748b" }}>{c.email} • {c.phone}</div>
+                                <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                                  <div
+                                    style={{
+                                      width: "34px",
+                                      height: "34px",
+                                      borderRadius: "50%",
+                                      background: [
+                                        "rgba(59, 130, 246, 0.14)",
+                                        "rgba(139, 92, 246, 0.14)",
+                                        "rgba(245, 158, 11, 0.16)",
+                                        "rgba(16, 185, 129, 0.14)",
+                                        "rgba(236, 72, 153, 0.14)",
+                                      ][(c.fullName?.charCodeAt(0) || 0) % 5],
+                                      color: [
+                                        "#1d4ed8",
+                                        "#6d28d9",
+                                        "#b45309",
+                                        "#047857",
+                                        "#be185d",
+                                      ][(c.fullName?.charCodeAt(0) || 0) % 5],
+                                      display: "flex",
+                                      alignItems: "center",
+                                      justifyContent: "center",
+                                      fontWeight: "700",
+                                      fontSize: "13px",
+                                      flexShrink: 0,
+                                    }}
+                                  >
+                                    {(c.fullName || "?").trim().charAt(0).toUpperCase()}
+                                  </div>
+                                  <div>
+                                    <div style={{ fontWeight: "600", color: "#0f172a" }}>{c.fullName}</div>
+                                    <div style={{ fontSize: "12px", color: "#64748b", display: "flex", flexDirection: "column", gap: "1px", marginTop: "2px" }}>
+                                      <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                                        <span className="material-symbols-outlined" style={{ fontSize: "13px" }}>mail</span>
+                                        {c.email}
+                                      </span>
+                                      <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                                        <span className="material-symbols-outlined" style={{ fontSize: "13px" }}>call</span>
+                                        {c.phone}
+                                      </span>
+                                    </div>
+                                  </div>
+                                </div>
                               </td>
                               <td>
                                 <span
                                   style={{
-                                    display: "inline-block",
-                                    padding: "2px 6px",
-                                    background: "rgba(139, 92, 246, 0.12)",
-                                    border: "1px solid rgba(139, 92, 246, 0.25)",
-                                    borderRadius: "4px",
-                                    fontSize: "11px",
-                                    color: "#a78bfa",
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    gap: "5px",
+                                    padding: "4px 10px",
+                                    background: "rgba(139, 92, 246, 0.1)",
+                                    border: "1px solid rgba(139, 92, 246, 0.22)",
+                                    borderRadius: "999px",
+                                    fontSize: "12px",
+                                    fontWeight: "500",
+                                    color: "#6d28d9",
                                     whiteSpace: "nowrap",
                                   }}>
+                                  <span className="material-symbols-outlined" style={{ fontSize: "14px" }}>school</span>
                                   {c.courseApplied || "—"}
                                 </span>
                               </td>
-                              <td>{c.programType || "-"}</td>
+                              <td style={{ fontWeight: "500", color: "#334155", whiteSpace: "nowrap" }}>{c.programType || "-"}</td>
                               <td>
                                 <span style={{
                                   ...styles.badgeStatus,
                                   ...getStatusBadgeStyle(c.applicationStatus),
+                                  display: "inline-flex",
+                                  alignItems: "center",
+                                  gap: "5px",
+                                  whiteSpace: "nowrap",
                                 }}>
+                                  <span className="material-symbols-outlined" style={{ fontSize: "14px" }}>
+                                    {(c.applicationStatus || "").toLowerCase() === "completed" || (c.applicationStatus || "").toLowerCase() === "approved"
+                                      ? "check_circle"
+                                      : (c.applicationStatus || "").toLowerCase() === "submitted"
+                                      ? "send"
+                                      : "schedule"}
+                                  </span>
                                   {c.applicationStatus}
                                 </span>
                               </td>
                               <td>
-                                <span style={{ ...styles.badgeDoc, ...getDocBadgeStyle(c.documentStatus) }}>
+                                <span style={{
+                                  ...styles.badgeDoc,
+                                  ...getDocBadgeStyle(c.documentStatus),
+                                  display: "inline-flex",
+                                  alignItems: "center",
+                                  gap: "5px",
+                                  whiteSpace: "nowrap",
+                                }}>
+                                  <span className="material-symbols-outlined" style={{ fontSize: "14px" }}>description</span>
                                   {c.documentStatus}
                                 </span>
                               </td>
-                              <td>{c.candidateSource}</td>
-                              <td>{new Date(c.createdAt).toLocaleDateString()}</td>
+                              <td>
+                                <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", color: "#334155", whiteSpace: "nowrap" }}>
+                                  <span className="material-symbols-outlined" style={{ fontSize: "15px", color: "#475569" }}>language</span>
+                                  {c.candidateSource}
+                                </span>
+                              </td>
+                              <td style={{ whiteSpace: "nowrap", color: "#334155" }}>{new Date(c.createdAt).toLocaleDateString()}</td>
                             </tr>
                           );
                         })}
@@ -1847,7 +1953,7 @@ export default function CandidatesAdmin() {
                     </span>
                   </div>
                   <div className="candidate-card-doc-badge">
-                    <span style={{ fontSize: "13px", color: "#cbd5e1" }}>Documents Status:</span>
+                    <span style={{ fontSize: "13px", color: "#475569" }}>Documents Status:</span>
                     <span
                       style={{
                         ...styles.badgeDoc,
@@ -1955,6 +2061,53 @@ export default function CandidatesAdmin() {
               )}
               {/* ── End Enrolled Courses Card ────────────────────────────── */}
 
+              {/* ── Profile Section Tabs ──────────────────────────────────── */}
+              {!detailLoading && selectedCandidate && (
+                <div style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: "8px",
+                  background: "#ffffff",
+                  padding: "8px",
+                  borderRadius: "12px",
+                  border: "1px solid #e2e8f0",
+                  boxShadow: "0 2px 8px rgba(0, 25, 67, 0.03)",
+                }}>
+                  {[
+                    { id: "overview" as const, label: "Overview & Profile", icon: "person" },
+                    { id: "academic" as const, label: "Academic & Program", icon: "school" },
+                    { id: "documents" as const, label: "Documents & Certificates", icon: "description" },
+                    { id: "fees" as const, label: "Fees & Payments", icon: "payments" },
+                  ].map((tab) => {
+                    const isActive = detailTab === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setDetailTab(tab.id)}
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: "7px",
+                          padding: "9px 16px",
+                          borderRadius: "8px",
+                          border: "none",
+                          background: isActive ? "#001943" : "transparent",
+                          color: isActive ? "#ffffff" : "#475569",
+                          fontSize: "13.5px",
+                          fontWeight: isActive ? 600 : 500,
+                          cursor: "pointer",
+                          transition: "all 0.2s ease",
+                        }}
+                      >
+                        <span className="material-symbols-outlined" style={{ fontSize: "17px" }}>{tab.icon}</span>
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
               {detailLoading ? (
                 <div style={styles.drawerLoader}>Loading details...</div>
               ) : !selectedCandidate ? (
@@ -1964,7 +2117,7 @@ export default function CandidatesAdmin() {
                   {/* Left Column */}
                   <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
                     {/* Status & Quick Actions */}
-                    <div className="info-card-section">
+                    <div className="info-card-section" style={{ display: detailTab === "overview" ? undefined : "none" }}>
                       <h4 style={{ color: "#8b5cf6" }}>Application Status</h4>
                       <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "center" }}>
                         <span
@@ -1992,7 +2145,7 @@ export default function CandidatesAdmin() {
                     </div>
 
                     {/* 1. Personal Information Card */}
-                    <div className="info-card-section">
+                    <div className="info-card-section" style={{ display: detailTab === "overview" ? undefined : "none" }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
                         <h4 style={{ color: "#38bdf8", margin: 0 }}>Personal Information</h4>
                         {activeTab !== "trash" && (
@@ -2077,7 +2230,7 @@ export default function CandidatesAdmin() {
                     </div>
 
                     {/* 2. Academic Information Card */}
-                    <div className="info-card-section">
+                    <div className="info-card-section" style={{ display: detailTab === "academic" ? undefined : "none" }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
                         <h4 style={{ color: "#a855f7", margin: 0 }}>Academic Information</h4>
                         {activeTab !== "trash" && (
@@ -2147,7 +2300,7 @@ export default function CandidatesAdmin() {
                     </div>
 
                     {/* 3. Professional Information Card */}
-                    <div className="info-card-section">
+                    <div className="info-card-section" style={{ display: detailTab === "overview" ? undefined : "none" }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
                         <h4 style={{ color: "#f59e0b", margin: 0 }}>Professional Information</h4>
                         {activeTab !== "trash" && (
@@ -2201,7 +2354,7 @@ export default function CandidatesAdmin() {
                     </div>
 
                     {/* Payment History & Manual Entry */}
-                    <div className="info-card-section">
+                    <div className="info-card-section" style={{ display: detailTab === "fees" ? undefined : "none" }}>
                       <h4 style={{ color: "#10b981" }}>Payment History & Manual Entry</h4>
 
                       {/* Payments List */}
@@ -2342,12 +2495,148 @@ export default function CandidatesAdmin() {
                         </div>
                       )}
                     </div>
+
+                    {/* Document Manager */}
+                    <div className="info-card-section" style={{ display: detailTab === "documents" ? undefined : "none" }}>
+                      <h4>Uploaded Documents (Document Manager)</h4>
+                      <div className="doc-manager-list">
+                        {[
+                          { label: "Resume / CV", url: selectedCandidate.cvUrl, key: "cv" as const },
+                          { label: "Passport Photo", url: selectedCandidate.photoUrl, key: "photo" as const },
+                          { label: "Aadhaar Card", url: selectedCandidate.aadhaarUrl, key: "aadhaar" as const },
+                          { label: "College ID Card", url: selectedCandidate.collegeIdUrl, key: "college-id" as const },
+                          { label: "Confirmation Letter", url: selectedCandidate.confirmationLetterUrl, key: "confirmation-letter" as const },
+                          { label: "Experience Certificate", url: selectedCandidate.certificateUrl, key: "certificate" as const },
+                        ].map((doc) => {
+                          const hasDoc = !!doc.url;
+                          return (
+                            <div key={doc.key} className="doc-manager-row">
+                              <div className="doc-info">
+                                <span className="doc-icon">{hasDoc ? "📄" : "❌"}</span>
+                                <div className="doc-meta">
+                                  <span className="doc-name">{doc.label}</span>
+                                  <div className="doc-badge-group">
+                                    <span
+                                      style={{
+                                        ...styles.badgeDoc,
+                                        ...(hasDoc ? getDocBadgeStyle("Complete") : getDocBadgeStyle("Missing")),
+                                      }}
+                                    >
+                                      {hasDoc ? "Complete" : "Missing"}
+                                    </span>
+                                  </div>
+                                </div>
+                              </div>
+                              <div className="doc-actions">
+                                {hasDoc && (
+                                  <>
+                                    <a
+                                      href={doc.url}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="doc-action-btn"
+                                    >
+                                      👁️ Preview
+                                    </a>
+                                    <a
+                                      href={doc.url}
+                                      download
+                                      className="doc-action-btn"
+                                    >
+                                      📥 Download
+                                    </a>
+                                  </>
+                                )}
+                                {activeTab !== "trash" && (
+                                  doc.key === "certificate" ? (
+                                    selectedCandidate.applicationStatus === "Completed" && (
+                                      <button
+                                        type="button"
+                                        className="doc-upload-label"
+                                        onClick={() => handleRegenerateSingle(selectedCandidate.id)}
+                                        disabled={isRegenerating}
+                                        style={{
+                                          background: "rgba(59, 130, 246, 0.1)",
+                                          border: "1px solid rgba(59, 130, 246, 0.2)",
+                                          color: "#3b82f6",
+                                          cursor: isRegenerating ? "not-allowed" : "pointer"
+                                        }}
+                                      >
+                                        {isRegenerating ? "Regenerating..." : "🔄 Regenerate"}
+                                      </button>
+                                    )
+                                  ) : doc.key === "confirmation-letter" ? (
+                                    <>
+                                      <button
+                                        type="button"
+                                        className="doc-upload-label"
+                                        onClick={openConfirmationLetterModal}
+                                        disabled={actionLoading || isGeneratingConfirmation || isDeletingConfirmation}
+                                        style={
+                                          hasDoc
+                                            ? {
+                                                background: "rgba(59, 130, 246, 0.1)",
+                                                border: "1px solid rgba(59, 130, 246, 0.2)",
+                                                color: "#3b82f6",
+                                                cursor: "pointer"
+                                              }
+                                            : {
+                                                background: "rgba(16, 185, 129, 0.12)",
+                                                border: "1px solid rgba(16, 185, 129, 0.3)",
+                                                color: "#10b981",
+                                                cursor: "pointer"
+                                              }
+                                        }
+                                      >
+                                        {hasDoc ? "🔄 Regenerate" : "📄 Generate"}
+                                      </button>
+                                      {hasDoc && (
+                                        <button
+                                          type="button"
+                                          className="doc-upload-label"
+                                          onClick={handleDeleteConfirmationLetter}
+                                          disabled={actionLoading || isGeneratingConfirmation || isDeletingConfirmation}
+                                          style={{
+                                            background: "rgba(239, 68, 68, 0.12)",
+                                            border: "1px solid rgba(239, 68, 68, 0.3)",
+                                            color: "#ef4444",
+                                            cursor: isDeletingConfirmation ? "not-allowed" : "pointer"
+                                          }}
+                                        >
+                                          {isDeletingConfirmation ? "Deleting..." : "🗑️ Delete"}
+                                        </button>
+                                      )}
+                                    </>
+                                  ) : (
+                                    <button
+                                      type="button"
+                                      className="doc-upload-label"
+                                      onClick={() => triggerFileUpload(doc.key)}
+                                      disabled={actionLoading}
+                                    >
+                                      {hasDoc ? "🔄 Replace" : "📤 Upload"}
+                                    </button>
+                                  )
+                                )}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                      <input
+                        type="file"
+                        ref={fileInputRef}
+                        onChange={handleFileChangeAction}
+                        style={{ display: "none" }}
+                        accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                      />
+                    </div>
                   </div>
 
                   {/* Right Column */}
                   <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
                     {/* 4. Program Information Card */}
-                    <div className="info-card-section">
+                    <div className="info-card-section" style={{ display: detailTab === "academic" ? undefined : "none" }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
                         <h4 style={{ color: "#ec4899", margin: 0 }}>Program & Course Details</h4>
                         {activeTab !== "trash" && (
@@ -2499,145 +2788,11 @@ export default function CandidatesAdmin() {
                       )}
                     </div>
 
-                    {/* Document Manager */}
-                    <div className="info-card-section">
-                      <h4>Uploaded Documents (Document Manager)</h4>
-                      <div className="doc-manager-list">
-                        {[
-                          { label: "Resume / CV", url: selectedCandidate.cvUrl, key: "cv" as const },
-                          { label: "Passport Photo", url: selectedCandidate.photoUrl, key: "photo" as const },
-                          { label: "Aadhaar Card", url: selectedCandidate.aadhaarUrl, key: "aadhaar" as const },
-                          { label: "College ID Card", url: selectedCandidate.collegeIdUrl, key: "college-id" as const },
-                          { label: "Confirmation Letter", url: selectedCandidate.confirmationLetterUrl, key: "confirmation-letter" as const },
-                          { label: "Experience Certificate", url: selectedCandidate.certificateUrl, key: "certificate" as const },
-                        ].map((doc) => {
-                          const hasDoc = !!doc.url;
-                          return (
-                            <div key={doc.key} className="doc-manager-row">
-                              <div className="doc-info">
-                                <span className="doc-icon">{hasDoc ? "📄" : "❌"}</span>
-                                <div className="doc-meta">
-                                  <span className="doc-name">{doc.label}</span>
-                                  <div className="doc-badge-group">
-                                    <span
-                                      style={{
-                                        ...styles.badgeDoc,
-                                        ...(hasDoc ? getDocBadgeStyle("Complete") : getDocBadgeStyle("Missing")),
-                                      }}
-                                    >
-                                      {hasDoc ? "Complete" : "Missing"}
-                                    </span>
-                                  </div>
-                                </div>
-                              </div>
-                              <div className="doc-actions">
-                                {hasDoc && (
-                                  <>
-                                    <a
-                                      href={doc.url}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      className="doc-action-btn"
-                                    >
-                                      👁️ Preview
-                                    </a>
-                                    <a
-                                      href={doc.url}
-                                      download
-                                      className="doc-action-btn"
-                                    >
-                                      📥 Download
-                                    </a>
-                                  </>
-                                )}
-                                {activeTab !== "trash" && (
-                                  doc.key === "certificate" ? (
-                                    selectedCandidate.applicationStatus === "Completed" && (
-                                      <button
-                                        type="button"
-                                        className="doc-upload-label"
-                                        onClick={() => handleRegenerateSingle(selectedCandidate.id)}
-                                        disabled={isRegenerating}
-                                        style={{
-                                          background: "rgba(59, 130, 246, 0.1)",
-                                          border: "1px solid rgba(59, 130, 246, 0.2)",
-                                          color: "#3b82f6",
-                                          cursor: isRegenerating ? "not-allowed" : "pointer"
-                                        }}
-                                      >
-                                        {isRegenerating ? "Regenerating..." : "🔄 Regenerate"}
-                                      </button>
-                                    )
-                                  ) : doc.key === "confirmation-letter" ? (
-                                    <>
-                                      <button
-                                        type="button"
-                                        className="doc-upload-label"
-                                        onClick={openConfirmationLetterModal}
-                                        disabled={actionLoading || isGeneratingConfirmation || isDeletingConfirmation}
-                                        style={
-                                          hasDoc
-                                            ? {
-                                                background: "rgba(59, 130, 246, 0.1)",
-                                                border: "1px solid rgba(59, 130, 246, 0.2)",
-                                                color: "#3b82f6",
-                                                cursor: "pointer"
-                                              }
-                                            : {
-                                                background: "rgba(16, 185, 129, 0.12)",
-                                                border: "1px solid rgba(16, 185, 129, 0.3)",
-                                                color: "#10b981",
-                                                cursor: "pointer"
-                                              }
-                                        }
-                                      >
-                                        {hasDoc ? "🔄 Regenerate" : "📄 Generate"}
-                                      </button>
-                                      {hasDoc && (
-                                        <button
-                                          type="button"
-                                          className="doc-upload-label"
-                                          onClick={handleDeleteConfirmationLetter}
-                                          disabled={actionLoading || isGeneratingConfirmation || isDeletingConfirmation}
-                                          style={{
-                                            background: "rgba(239, 68, 68, 0.12)",
-                                            border: "1px solid rgba(239, 68, 68, 0.3)",
-                                            color: "#ef4444",
-                                            cursor: isDeletingConfirmation ? "not-allowed" : "pointer"
-                                          }}
-                                        >
-                                          {isDeletingConfirmation ? "Deleting..." : "🗑️ Delete"}
-                                        </button>
-                                      )}
-                                    </>
-                                  ) : (
-                                    <button
-                                      type="button"
-                                      className="doc-upload-label"
-                                      onClick={() => triggerFileUpload(doc.key)}
-                                      disabled={actionLoading}
-                                    >
-                                      {hasDoc ? "🔄 Replace" : "📤 Upload"}
-                                    </button>
-                                  )
-                                )}
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                      <input
-                        type="file"
-                        ref={fileInputRef}
-                        onChange={handleFileChangeAction}
-                        style={{ display: "none" }}
-                        accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
-                      />
-                    </div>
+                    {/* 4. Program Information Card */}
 
                     {/* Counselor Status Update Form or Trash Actions */}
                     {activeTab === "trash" ? (
-                      <div className="info-card-section" style={{ border: "1px solid rgba(239, 68, 68, 0.3)" }}>
+                      <div className="info-card-section" style={{ border: "1px solid rgba(239, 68, 68, 0.3)", display: detailTab === "overview" ? undefined : "none" }}>
                         <h4 style={{ color: "#ef4444", marginBottom: "15px" }}>Trash Actions</h4>
                         <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                           <button
@@ -2679,7 +2834,7 @@ export default function CandidatesAdmin() {
                         </div>
                       </div>
                     ) : (
-                      <div className="info-card-section">
+                      <div className="info-card-section" style={{ display: detailTab === "overview" ? undefined : "none" }}>
                         <h4>Update Admission Status</h4>
                         <form onSubmit={handleStatusChange} style={styles.inlineForm}>
                           <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
@@ -2807,7 +2962,7 @@ export default function CandidatesAdmin() {
                     )}
 
                     {/* 6. Fee Details Card */}
-                    <div className="info-card-section">
+                    <div className="info-card-section" style={{ display: detailTab === "fees" ? undefined : "none" }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
                         <h4 style={{ color: "#10b981", margin: 0 }}>Fee & Financial Structure</h4>
                         {activeTab !== "trash" && (
@@ -2921,7 +3076,7 @@ export default function CandidatesAdmin() {
                     </div>
 
                     {/* 7. Certificate Overrides & Metadata Card */}
-                    <div className="info-card-section">
+                    <div className="info-card-section" style={{ display: detailTab === "documents" ? undefined : "none" }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
                         <h4 style={{ color: "#a855f7", margin: 0 }}>Certificate Details & Overrides (V2)</h4>
                         {activeTab !== "trash" && (
@@ -2964,7 +3119,7 @@ export default function CandidatesAdmin() {
                               value={certMetaForm.certificateCourseName}
                               onChange={(e) => setCertMetaForm({ ...certMetaForm, certificateCourseName: e.target.value })}
                               placeholder="e.g. Artificial Intelligence & Agentic Systems"
-                              style={{ width: "100%", padding: "6px 10px", borderRadius: "6px", border: "1px solid rgba(255,255,255,0.15)", background: "#1e293b", color: "#f8fafc", fontSize: "13px" }}
+                              style={{ width: "100%", padding: "6px 10px", borderRadius: "6px", border: "1px solid #cbd5e1", background: "#f8fafc", color: "#0f172a", fontSize: "13px" }}
                             />
                           </div>
 
@@ -2975,7 +3130,7 @@ export default function CandidatesAdmin() {
                               value={certMetaForm.certificateProgramType}
                               onChange={(e) => setCertMetaForm({ ...certMetaForm, certificateProgramType: e.target.value })}
                               placeholder="e.g. Faculty Development Programme (FDP)"
-                              style={{ width: "100%", padding: "6px 10px", borderRadius: "6px", border: "1px solid rgba(255,255,255,0.15)", background: "#1e293b", color: "#f8fafc", fontSize: "13px" }}
+                              style={{ width: "100%", padding: "6px 10px", borderRadius: "6px", border: "1px solid #cbd5e1", background: "#f8fafc", color: "#0f172a", fontSize: "13px" }}
                             />
                           </div>
 
@@ -2986,7 +3141,7 @@ export default function CandidatesAdmin() {
                               value={certMetaForm.certificatePartner}
                               onChange={(e) => setCertMetaForm({ ...certMetaForm, certificatePartner: e.target.value })}
                               placeholder="e.g. Younus College of Engineering"
-                              style={{ width: "100%", padding: "6px 10px", borderRadius: "6px", border: "1px solid rgba(255,255,255,0.15)", background: "#1e293b", color: "#f8fafc", fontSize: "13px" }}
+                              style={{ width: "100%", padding: "6px 10px", borderRadius: "6px", border: "1px solid #cbd5e1", background: "#f8fafc", color: "#0f172a", fontSize: "13px" }}
                             />
                           </div>
 
@@ -2997,7 +3152,7 @@ export default function CandidatesAdmin() {
                               value={certMetaForm.certificateTopics}
                               onChange={(e) => setCertMetaForm({ ...certMetaForm, certificateTopics: e.target.value })}
                               placeholder="e.g. Machine Learning, LLMs, RAG, Agentic AI"
-                              style={{ width: "100%", padding: "6px 10px", borderRadius: "6px", border: "1px solid rgba(255,255,255,0.15)", background: "#1e293b", color: "#f8fafc", fontSize: "13px" }}
+                              style={{ width: "100%", padding: "6px 10px", borderRadius: "6px", border: "1px solid #cbd5e1", background: "#f8fafc", color: "#0f172a", fontSize: "13px" }}
                             />
                           </div>
 
@@ -3008,7 +3163,7 @@ export default function CandidatesAdmin() {
                               value={certMetaForm.certificateDomain}
                               onChange={(e) => setCertMetaForm({ ...certMetaForm, certificateDomain: e.target.value })}
                               placeholder="e.g. Artificial Intelligence"
-                              style={{ width: "100%", padding: "6px 10px", borderRadius: "6px", border: "1px solid rgba(255,255,255,0.15)", background: "#1e293b", color: "#f8fafc", fontSize: "13px" }}
+                              style={{ width: "100%", padding: "6px 10px", borderRadius: "6px", border: "1px solid #cbd5e1", background: "#f8fafc", color: "#0f172a", fontSize: "13px" }}
                             />
                           </div>
 
@@ -3019,7 +3174,7 @@ export default function CandidatesAdmin() {
                               value={certMetaForm.certificateDuration}
                               onChange={(e) => setCertMetaForm({ ...certMetaForm, certificateDuration: e.target.value })}
                               placeholder="e.g. 5 Hours / 4 Weeks"
-                              style={{ width: "100%", padding: "6px 10px", borderRadius: "6px", border: "1px solid rgba(255,255,255,0.15)", background: "#1e293b", color: "#f8fafc", fontSize: "13px" }}
+                              style={{ width: "100%", padding: "6px 10px", borderRadius: "6px", border: "1px solid #cbd5e1", background: "#f8fafc", color: "#0f172a", fontSize: "13px" }}
                             />
                           </div>
 
@@ -3030,7 +3185,7 @@ export default function CandidatesAdmin() {
                               value={certMetaForm.certificateMode}
                               onChange={(e) => setCertMetaForm({ ...certMetaForm, certificateMode: e.target.value })}
                               placeholder="e.g. Online / Hybrid / On-Campus"
-                              style={{ width: "100%", padding: "6px 10px", borderRadius: "6px", border: "1px solid rgba(255,255,255,0.15)", background: "#1e293b", color: "#f8fafc", fontSize: "13px" }}
+                              style={{ width: "100%", padding: "6px 10px", borderRadius: "6px", border: "1px solid #cbd5e1", background: "#f8fafc", color: "#0f172a", fontSize: "13px" }}
                             />
                           </div>
 
@@ -3041,7 +3196,7 @@ export default function CandidatesAdmin() {
                               value={certMetaForm.certificateTitleOverride}
                               onChange={(e) => setCertMetaForm({ ...certMetaForm, certificateTitleOverride: e.target.value })}
                               placeholder="e.g. CERTIFICATE OF EXCELLENCE"
-                              style={{ width: "100%", padding: "6px 10px", borderRadius: "6px", border: "1px solid rgba(255,255,255,0.15)", background: "#1e293b", color: "#f8fafc", fontSize: "13px" }}
+                              style={{ width: "100%", padding: "6px 10px", borderRadius: "6px", border: "1px solid #cbd5e1", background: "#f8fafc", color: "#0f172a", fontSize: "13px" }}
                             />
                           </div>
 
@@ -3052,7 +3207,7 @@ export default function CandidatesAdmin() {
                               value={certMetaForm.certificateBodyOverride}
                               onChange={(e) => setCertMetaForm({ ...certMetaForm, certificateBodyOverride: e.target.value })}
                               placeholder="Optional custom paragraph text..."
-                              style={{ width: "100%", padding: "6px 10px", borderRadius: "6px", border: "1px solid rgba(255,255,255,0.15)", background: "#1e293b", color: "#f8fafc", fontSize: "13px" }}
+                              style={{ width: "100%", padding: "6px 10px", borderRadius: "6px", border: "1px solid #cbd5e1", background: "#f8fafc", color: "#0f172a", fontSize: "13px" }}
                             />
                           </div>
                         </div>
@@ -3564,35 +3719,35 @@ export default function CandidatesAdmin() {
 // Helper style status resolver
 // -------------------------------------------------------------
 const getStatusBadgeStyle = (status: string): React.CSSProperties => {
-  switch (status) {
-    case "Submitted":
-      return { backgroundColor: "rgba(59, 130, 246, 0.15)", color: "#3b82f6" };
-    case "Under Review":
-      return { backgroundColor: "rgba(245, 158, 11, 0.15)", color: "#f59e0b" };
-    case "Approved":
-      return { backgroundColor: "rgba(16, 185, 129, 0.15)", color: "#10b981" };
-    case "Rejected":
-      return { backgroundColor: "rgba(239, 68, 68, 0.15)", color: "#ef4444" };
-    case "Enrolled":
-      return { backgroundColor: "rgba(139, 92, 246, 0.15)", color: "#8b5cf6" };
-    case "Completed":
-      return { backgroundColor: "rgba(16, 185, 129, 0.25)", color: "#10b981" };
+  switch ((status || "").toLowerCase()) {
+    case "submitted":
+      return { backgroundColor: "#dbeafe", color: "#1d4ed8" };
+    case "under review":
+      return { backgroundColor: "#fef3c7", color: "#b45309" };
+    case "approved":
+      return { backgroundColor: "#dcfce7", color: "#15803d" };
+    case "rejected":
+      return { backgroundColor: "#fee2e2", color: "#b91c1c" };
+    case "enrolled":
+      return { backgroundColor: "#ede9fe", color: "#6d28d9" };
+    case "completed":
+      return { backgroundColor: "#dcfce7", color: "#15803d" };
     default:
-      return { backgroundColor: "rgba(148, 163, 184, 0.15)", color: "#94a3b8" };
+      return { backgroundColor: "#f1f5f9", color: "#475569" };
   }
 };
 
 const getDocBadgeStyle = (status: string): React.CSSProperties => {
-  switch (status) {
-    case "Complete":
-    case "Completed":
-      return { backgroundColor: "rgba(16, 185, 129, 0.15)", color: "#10b981" };
-    case "Partial":
-    case "Missing":
-    case "Missing Docs":
-      return { backgroundColor: "rgba(245, 158, 11, 0.15)", color: "#f59e0b" };
+  switch ((status || "").toLowerCase()) {
+    case "complete":
+    case "completed":
+      return { backgroundColor: "#dcfce7", color: "#15803d" };
+    case "partial":
+    case "missing":
+    case "missing docs":
+      return { backgroundColor: "#fef3c7", color: "#b45309" };
     default:
-      return { backgroundColor: "rgba(239, 68, 68, 0.15)", color: "#ef4444" };
+      return { backgroundColor: "#fee2e2", color: "#b91c1c" };
   }
 };
 
