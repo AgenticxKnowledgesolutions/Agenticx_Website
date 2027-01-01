@@ -1240,9 +1240,9 @@ body.modal-open-lock {
 }
 
 .candidates-table th, .candidates-table td {
-  padding: 10px 10px;
+  padding: 9px 6px;
   border-bottom: 1px solid #f1f5f9;
-  font-size: 13px;
+  font-size: 12.5px;
 }
 
 .candidates-table th {
@@ -1250,7 +1250,7 @@ body.modal-open-lock {
   font-weight: 600;
   color: #ffffff;
   border-bottom: none;
-  font-size: 12.5px;
+  font-size: 12px;
   white-space: nowrap;
 }
 
@@ -1318,10 +1318,10 @@ body.modal-open-lock {
 
 .info-card-section {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1.5px solid rgba(0, 25, 67, 0.28);
   border-radius: 12px;
   padding: 18px;
-  box-shadow: 0 2px 10px rgba(0, 25, 67, 0.03);
+  box-shadow: 0 2px 10px rgba(0, 25, 67, 0.04);
 }
 
 .info-card-section h4 {
@@ -1618,12 +1618,12 @@ body.modal-open-lock {
 
 /* Candidate Detail View Redesign */
 .candidate-detail-view-container {
-  max-width: 900px;
+  max-width: 100%;
   width: 100%;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
   box-sizing: border-box;
 }
 
@@ -1671,7 +1671,7 @@ body.modal-open-lock {
 /* Redesigned Primary UI Block Detail Card */
 .candidate-primary-detail-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1.5px solid rgba(0, 25, 67, 0.28);
   border-top: 4px solid #001943;
   border-radius: 16px;
   padding: 24px;

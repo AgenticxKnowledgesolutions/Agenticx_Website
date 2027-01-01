@@ -1576,7 +1576,7 @@ export default function CandidatesAdmin() {
                     <table className="candidates-table">
                       <thead>
                         <tr>
-                          <th style={{ width: "40px", textAlign: "center" }}>
+                          <th style={{ width: "32px", textAlign: "center" }}>
                             <input
                               type="checkbox"
                               checked={candidates.length > 0 && selectedIds.length === candidates.length}
@@ -1641,7 +1641,7 @@ export default function CandidatesAdmin() {
                               className={`${selectedCandidateId === c.id ? "selected" : ""} ${groupSelected ? "admin-selected-row" : ""}`}
                               style={groupSelected ? { background: "rgba(59, 130, 246, 0.05)" } : {}}
                             >
-                              <td style={{ width: "40px", textAlign: "center" }} onClick={(e) => e.stopPropagation()}>
+                              <td style={{ width: "32px", textAlign: "center" }} onClick={(e) => e.stopPropagation()}>
                                 <input
                                   type="checkbox"
                                   checked={groupSelected}
@@ -1650,7 +1650,7 @@ export default function CandidatesAdmin() {
                                   style={{ cursor: "pointer", width: "16px", height: "16px" }}
                                 />
                               </td>
-                              <td style={{ fontWeight: "600", color: "#3b82f6", whiteSpace: "nowrap", fontSize: "12.5px" }}>
+                              <td style={{ fontWeight: "600", color: "#3b82f6", whiteSpace: "nowrap", fontSize: "12px" }}>
                                 <div>
                                   <div>{c.applicationNumber}</div>
 
@@ -1670,11 +1670,11 @@ export default function CandidatesAdmin() {
                                 </div>
                               </td>
                               <td>
-                                <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                                <div style={{ display: "flex", alignItems: "center", gap: "7px" }}>
                                   <div
                                     style={{
-                                      width: "30px",
-                                      height: "30px",
+                                      width: "28px",
+                                      height: "28px",
                                       borderRadius: "50%",
                                       background: [
                                         "rgba(59, 130, 246, 0.14)",
@@ -1694,21 +1694,21 @@ export default function CandidatesAdmin() {
                                       alignItems: "center",
                                       justifyContent: "center",
                                       fontWeight: "700",
-                                      fontSize: "12px",
+                                      fontSize: "11.5px",
                                       flexShrink: 0,
                                     }}
                                   >
                                     {(c.fullName || "?").trim().charAt(0).toUpperCase()}
                                   </div>
                                   <div style={{ minWidth: 0 }}>
-                                    <div style={{ fontWeight: "600", color: "#0f172a", fontSize: "13px" }}>{c.fullName}</div>
-                                    <div style={{ fontSize: "11.5px", color: "#64748b", display: "flex", flexDirection: "column", gap: "1px", marginTop: "2px" }}>
-                                      <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
-                                        <span className="material-symbols-outlined" style={{ fontSize: "12px" }}>mail</span>
+                                    <div style={{ fontWeight: "600", color: "#0f172a", fontSize: "12.5px" }}>{c.fullName}</div>
+                                    <div style={{ fontSize: "11px", color: "#64748b", display: "flex", flexDirection: "column", gap: "1px", marginTop: "2px" }}>
+                                      <span style={{ display: "inline-flex", alignItems: "center", gap: "3px" }}>
+                                        <span className="material-symbols-outlined" style={{ fontSize: "11.5px" }}>mail</span>
                                         {c.email}
                                       </span>
-                                      <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
-                                        <span className="material-symbols-outlined" style={{ fontSize: "12px" }}>call</span>
+                                      <span style={{ display: "inline-flex", alignItems: "center", gap: "3px" }}>
+                                        <span className="material-symbols-outlined" style={{ fontSize: "11.5px" }}>call</span>
                                         {c.phone}
                                       </span>
                                     </div>
@@ -1717,33 +1717,29 @@ export default function CandidatesAdmin() {
                               </td>
                               <td>
                                 <span
-                                  title={c.courseApplied || "—"}
                                   style={{
                                     display: "inline-flex",
                                     alignItems: "center",
                                     gap: "4px",
-                                    padding: "3px 8px",
+                                    padding: "3px 7px",
                                     background: "rgba(139, 92, 246, 0.1)",
                                     border: "1px solid rgba(139, 92, 246, 0.22)",
-                                    borderRadius: "999px",
+                                    borderRadius: "8px",
                                     fontSize: "11.5px",
                                     fontWeight: "500",
                                     color: "#6d28d9",
-                                    whiteSpace: "nowrap",
-                                    maxWidth: "155px",
-                                    overflow: "hidden",
-                                    textOverflow: "ellipsis",
+                                    lineHeight: 1.25,
                                   }}>
                                   <span className="material-symbols-outlined" style={{ fontSize: "13px", flexShrink: 0 }}>school</span>
-                                  <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{c.courseApplied || "—"}</span>
+                                  <span>{c.courseApplied || "—"}</span>
                                 </span>
                               </td>
-                              <td style={{ fontWeight: "500", color: "#334155", whiteSpace: "nowrap", fontSize: "12.5px" }}>{c.programType || "-"}</td>
+                              <td style={{ fontWeight: "500", color: "#334155", whiteSpace: "nowrap", fontSize: "12px" }}>{c.programType || "-"}</td>
                               <td>
                                 <span style={{
                                   ...styles.badgeStatus,
                                   ...getStatusBadgeStyle(c.applicationStatus),
-                                  padding: "3px 8px",
+                                  padding: "3px 7px",
                                   fontSize: "11.5px",
                                   display: "inline-flex",
                                   alignItems: "center",
@@ -1764,7 +1760,7 @@ export default function CandidatesAdmin() {
                                 <span style={{
                                   ...styles.badgeDoc,
                                   ...getDocBadgeStyle(c.documentStatus),
-                                  padding: "3px 8px",
+                                  padding: "3px 7px",
                                   fontSize: "11.5px",
                                   display: "inline-flex",
                                   alignItems: "center",
@@ -1776,12 +1772,12 @@ export default function CandidatesAdmin() {
                                 </span>
                               </td>
                               <td>
-                                <span style={{ display: "inline-flex", alignItems: "center", gap: "4px", color: "#334155", whiteSpace: "nowrap", fontSize: "12.5px" }}>
-                                  <span className="material-symbols-outlined" style={{ fontSize: "14px", color: "#475569" }}>language</span>
+                                <span style={{ display: "inline-flex", alignItems: "center", gap: "4px", color: "#334155", whiteSpace: "nowrap", fontSize: "12px" }}>
+                                  <span className="material-symbols-outlined" style={{ fontSize: "13.5px", color: "#475569" }}>language</span>
                                   {c.candidateSource}
                                 </span>
                               </td>
-                              <td style={{ whiteSpace: "nowrap", color: "#334155", fontSize: "12.5px" }}>{new Date(c.createdAt).toLocaleDateString()}</td>
+                              <td style={{ whiteSpace: "nowrap", color: "#334155", fontSize: "12px" }}>{new Date(c.createdAt).toLocaleDateString()}</td>
                             </tr>
                           );
                         })}
@@ -2307,60 +2303,6 @@ export default function CandidatesAdmin() {
                       )}
                     </div>
 
-                    {/* 3. Professional Information Card */}
-                    <div className="info-card-section" style={{ display: detailTab === "overview" ? undefined : "none" }}>
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
-                        <h4 style={{ color: "#f59e0b", margin: 0 }}>Professional Information</h4>
-                        {activeTab !== "trash" && (
-                          !editingProfessional ? (
-                            <button
-                              type="button"
-                              onClick={() => setEditingProfessional(true)}
-                              style={{ background: "rgba(245, 158, 11, 0.12)", border: "1px solid rgba(245, 158, 11, 0.3)", color: "#fbbf24", padding: "4px 12px", borderRadius: "6px", fontSize: "12px", fontWeight: "600", cursor: "pointer" }}
-                            >
-                              ✏️ Edit Section
-                            </button>
-                          ) : (
-                            <div style={{ display: "flex", gap: "8px" }}>
-                              <button
-                                type="button"
-                                onClick={() => { setEditingProfessional(false); initSectionForms(selectedCandidate); }}
-                                style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.15)", color: "#94a3b8", padding: "4px 10px", borderRadius: "6px", fontSize: "12px", cursor: "pointer" }}
-                              >
-                                Cancel
-                              </button>
-                              <button
-                                type="button"
-                                onClick={handleSaveProfessionalSection}
-                                disabled={savingProfessional}
-                                style={{ background: "linear-gradient(135deg, #10b981 0%, #059669 100%)", border: "none", color: "#fff", padding: "4px 12px", borderRadius: "6px", fontSize: "12px", fontWeight: "600", cursor: "pointer" }}
-                              >
-                                {savingProfessional ? "Saving..." : "Save Professional"}
-                              </button>
-                            </div>
-                          )
-                        )}
-                      </div>
-
-                      {!editingProfessional ? (
-                        <div className="details-grid-two-col">
-                          <div className="info-item"><span className="label">Experience</span><span className="value">{selectedCandidate.experienceYears || "Fresher"}</span></div>
-                          <div className="info-item"><span className="label">Current Company</span><span className="value">{selectedCandidate.companyName || "N/A"}</span></div>
-                          <div className="info-item" style={{ gridColumn: "1 / -1" }}><span className="label">Skills</span><span className="value">{selectedCandidate.skills || "N/A"}</span></div>
-                          <div className="info-item"><span className="label">LinkedIn Profile</span><span className="value">{selectedCandidate.linkedinUrl ? <a href={selectedCandidate.linkedinUrl} target="_blank" rel="noreferrer" style={{ color: "#3b82f6" }}>View Profile</a> : "N/A"}</span></div>
-                          <div className="info-item"><span className="label">Portfolio URL</span><span className="value">{selectedCandidate.portfolioUrl ? <a href={selectedCandidate.portfolioUrl} target="_blank" rel="noreferrer" style={{ color: "#3b82f6" }}>View Portfolio</a> : "N/A"}</span></div>
-                        </div>
-                      ) : (
-                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Experience (Years / Level)</label><input type="text" placeholder="e.g. 2 Years / Fresher" value={professionalForm.experienceYears} onChange={e => setProfessionalForm({ ...professionalForm, experienceYears: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Company Name</label><input type="text" value={professionalForm.companyName} onChange={e => setProfessionalForm({ ...professionalForm, companyName: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>LinkedIn URL</label><input type="url" placeholder="https://linkedin.com/in/username" value={professionalForm.linkedinUrl} onChange={e => setProfessionalForm({ ...professionalForm, linkedinUrl: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
-                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Portfolio / Website URL</label><input type="url" placeholder="https://portfolio.dev" value={professionalForm.portfolioUrl} onChange={e => setProfessionalForm({ ...professionalForm, portfolioUrl: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
-                          <div style={{ gridColumn: "1 / -1" }}><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Skills (Comma Separated)</label><textarea rows={2} placeholder="React, Node.js, Python..." value={professionalForm.skills} onChange={e => setProfessionalForm({ ...professionalForm, skills: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px", resize: "none" }} /></div>
-                        </div>
-                      )}
-                    </div>
-
                     {/* Payment History & Manual Entry */}
                     <div className="info-card-section" style={{ display: detailTab === "fees" ? undefined : "none" }}>
                       <h4 style={{ color: "#10b981" }}>Payment History & Manual Entry</h4>
@@ -2797,6 +2739,60 @@ export default function CandidatesAdmin() {
                     </div>
 
                     {/* 4. Program Information Card */}
+
+                    {/* 3. Professional Information Card */}
+                    <div className="info-card-section" style={{ display: detailTab === "overview" ? undefined : "none" }}>
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
+                        <h4 style={{ color: "#f59e0b", margin: 0 }}>Professional Information</h4>
+                        {activeTab !== "trash" && (
+                          !editingProfessional ? (
+                            <button
+                              type="button"
+                              onClick={() => setEditingProfessional(true)}
+                              style={{ background: "rgba(245, 158, 11, 0.12)", border: "1px solid rgba(245, 158, 11, 0.3)", color: "#d97706", padding: "4px 12px", borderRadius: "6px", fontSize: "12px", fontWeight: "600", cursor: "pointer" }}
+                            >
+                              ✏️ Edit Section
+                            </button>
+                          ) : (
+                            <div style={{ display: "flex", gap: "8px" }}>
+                              <button
+                                type="button"
+                                onClick={() => { setEditingProfessional(false); initSectionForms(selectedCandidate); }}
+                                style={{ background: "#f1f5f9", border: "1px solid #cbd5e1", color: "#475569", padding: "4px 10px", borderRadius: "6px", fontSize: "12px", cursor: "pointer" }}
+                              >
+                                Cancel
+                              </button>
+                              <button
+                                type="button"
+                                onClick={handleSaveProfessionalSection}
+                                disabled={savingProfessional}
+                                style={{ background: "linear-gradient(135deg, #10b981 0%, #059669 100%)", border: "none", color: "#fff", padding: "4px 12px", borderRadius: "6px", fontSize: "12px", fontWeight: "600", cursor: "pointer" }}
+                              >
+                                {savingProfessional ? "Saving..." : "Save Professional"}
+                              </button>
+                            </div>
+                          )
+                        )}
+                      </div>
+
+                      {!editingProfessional ? (
+                        <div className="details-grid-two-col">
+                          <div className="info-item"><span className="label">Experience</span><span className="value">{selectedCandidate.experienceYears || "Fresher"}</span></div>
+                          <div className="info-item"><span className="label">Current Company</span><span className="value">{selectedCandidate.companyName || "N/A"}</span></div>
+                          <div className="info-item" style={{ gridColumn: "1 / -1" }}><span className="label">Skills</span><span className="value">{selectedCandidate.skills || "N/A"}</span></div>
+                          <div className="info-item"><span className="label">LinkedIn Profile</span><span className="value">{selectedCandidate.linkedinUrl ? <a href={selectedCandidate.linkedinUrl} target="_blank" rel="noreferrer" style={{ color: "#3b82f6" }}>View Profile</a> : "N/A"}</span></div>
+                          <div className="info-item"><span className="label">Portfolio URL</span><span className="value">{selectedCandidate.portfolioUrl ? <a href={selectedCandidate.portfolioUrl} target="_blank" rel="noreferrer" style={{ color: "#3b82f6" }}>View Portfolio</a> : "N/A"}</span></div>
+                        </div>
+                      ) : (
+                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Experience (Years / Level)</label><input type="text" placeholder="e.g. 2 Years / Fresher" value={professionalForm.experienceYears} onChange={e => setProfessionalForm({ ...professionalForm, experienceYears: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Company Name</label><input type="text" value={professionalForm.companyName} onChange={e => setProfessionalForm({ ...professionalForm, companyName: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>LinkedIn URL</label><input type="url" placeholder="https://linkedin.com/in/username" value={professionalForm.linkedinUrl} onChange={e => setProfessionalForm({ ...professionalForm, linkedinUrl: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Portfolio / Website URL</label><input type="url" placeholder="https://portfolio.dev" value={professionalForm.portfolioUrl} onChange={e => setProfessionalForm({ ...professionalForm, portfolioUrl: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px" }} /></div>
+                          <div style={{ gridColumn: "1 / -1" }}><label style={{ fontSize: "11px", color: "#64748b", fontWeight: "600", marginBottom: "4px", display: "block" }}>Skills (Comma Separated)</label><textarea rows={2} placeholder="React, Node.js, Python..." value={professionalForm.skills} onChange={e => setProfessionalForm({ ...professionalForm, skills: e.target.value })} style={{ width: "100%", boxSizing: "border-box", padding: "8px 10px", background: "#f8fafc", border: "1px solid #cbd5e1", borderRadius: "6px", color: "#0f172a", fontSize: "13px", resize: "none" }} /></div>
+                        </div>
+                      )}
+                    </div>
 
                     {/* Counselor Status Update Form or Trash Actions */}
                     {activeTab === "trash" ? (
