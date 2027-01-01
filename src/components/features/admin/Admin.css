@@ -1318,14 +1318,51 @@ body.modal-open-lock {
 
 .info-card-section {
   background: #ffffff;
-  border: 1.5px solid rgba(0, 25, 67, 0.28);
+  border: 1.5px solid rgba(0, 25, 67, 0.35);
   border-radius: 12px;
-  padding: 18px;
-  box-shadow: 0 2px 10px rgba(0, 25, 67, 0.04);
+  padding: 0 18px 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 25, 67, 0.06);
+}
+
+.info-card-section > h4:first-child {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff !important;
+  background: #001943;
+  margin: 0 -18px 16px -18px !important;
+  padding: 12px 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: none;
+}
+
+.info-card-section > div:first-child:has(> h4) {
+  background: #001943;
+  margin: 0 -18px 16px -18px !important;
+  padding: 12px 18px;
+  border-bottom: none;
+}
+
+.info-card-section > div:first-child:has(> h4) h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-bottom: none !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-card-section > div:first-child:has(> h4) button {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  color: #ffffff !important;
 }
 
 .info-card-section h4 {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   color: #001943;
   margin: 0 0 16px 0;
@@ -1628,16 +1665,14 @@ body.modal-open-lock {
 }
 
 .candidate-detail-sticky-header {
-  position: sticky;
-  top: 0;
-  background: #f8fafc;
-  z-index: 100;
-  padding: 14px 0;
+  position: relative;
+  background: transparent;
+  padding: 6px 0 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid #e2e8f0;
-  margin-bottom: 16px;
+  margin-bottom: 4px;
 }
 
 .candidate-detail-back-btn {
@@ -1670,12 +1705,11 @@ body.modal-open-lock {
 
 /* Redesigned Primary UI Block Detail Card */
 .candidate-primary-detail-card {
-  background: #ffffff;
-  border: 1.5px solid rgba(0, 25, 67, 0.28);
-  border-top: 4px solid #001943;
+  background: linear-gradient(135deg, #001943 0%, #0a2d6b 100%);
+  border: 1.5px solid #001943;
   border-radius: 16px;
   padding: 24px;
-  box-shadow: 0 4px 20px rgba(0, 25, 67, 0.05);
+  box-shadow: 0 8px 28px rgba(0, 25, 67, 0.18);
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -1688,14 +1722,14 @@ body.modal-open-lock {
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   padding-bottom: 14px;
 }
 
 .candidate-caf-id {
   font-size: 16px;
   font-weight: 700;
-  color: #3b82f6;
+  color: #60a5fa;
   font-family: monospace;
 }
 
@@ -1708,7 +1742,7 @@ body.modal-open-lock {
 
 .candidate-card-meta-label {
   font-size: 13px;
-  color: #64748b;
+  color: rgba(255, 255, 255, 0.75);
 }
 
 .candidate-card-middle-section {
@@ -1721,7 +1755,7 @@ body.modal-open-lock {
   margin: 0;
   font-size: 24px;
   font-weight: 800;
-  color: #0f172a;
+  color: #ffffff;
   letter-spacing: -0.5px;
 }
 
@@ -1731,11 +1765,11 @@ body.modal-open-lock {
   flex-wrap: wrap;
   gap: 8px;
   font-size: 14px;
-  color: #475569;
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .candidate-contact-divider {
-  color: #cbd5e1;
+  color: rgba(255, 255, 255, 0.35);
   padding: 0 4px;
 }
 
@@ -1745,7 +1779,7 @@ body.modal-open-lock {
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
   padding-top: 14px;
 }
 
@@ -1757,7 +1791,7 @@ body.modal-open-lock {
 
 .candidate-course-label {
   font-size: 13px;
-  color: #64748b;
+  color: rgba(255, 255, 255, 0.75);
 }
 
 .candidate-course-value-highlight {

@@ -51,6 +51,8 @@ export default function ProductsPage() {
   ];
 
   const upcomingProducts = [
+    { name: 'WorkHub', desc: 'A complete Learning Management System (LMS) with course tracking, assignments, assessments, and student progress analytics.', icon: 'school' },
+    { name: 'PDF Editor', desc: 'Edit, merge, split, annotate, and export PDF documents effortlessly right inside your browser.', icon: 'picture_as_pdf' },
     { name: 'AI Resume Analyzer', desc: 'Scan and compare resumes against target job descriptions for instant ATS scoring.', icon: 'analytics' },
     { name: 'Interview Preparation Assistant', desc: 'Practice mock technical and soft-skill interviews with real-time AI feedback.', icon: 'forum' },
     { name: 'ATS Score Checker', desc: 'Audit resume layout parsing accuracy and find formatting issues before applying.', icon: 'rule' },

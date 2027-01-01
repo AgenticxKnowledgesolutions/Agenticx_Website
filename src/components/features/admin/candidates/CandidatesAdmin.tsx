@@ -1957,7 +1957,7 @@ export default function CandidatesAdmin() {
                     </span>
                   </div>
                   <div className="candidate-card-doc-badge">
-                    <span style={{ fontSize: "13px", color: "#475569" }}>Documents Status:</span>
+                    <span style={{ fontSize: "13px", color: "rgba(255, 255, 255, 0.78)" }}>Documents Status:</span>
                     <span
                       style={{
                         ...styles.badgeDoc,
