@@ -1227,7 +1227,8 @@ body.modal-open-lock {
   background: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 14px;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
   box-shadow: 0 4px 20px rgba(0, 25, 67, 0.04);
 }
 
@@ -1239,9 +1240,9 @@ body.modal-open-lock {
 }
 
 .candidates-table th, .candidates-table td {
-  padding: 14px 16px;
+  padding: 10px 10px;
   border-bottom: 1px solid #f1f5f9;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .candidates-table th {
@@ -1249,7 +1250,7 @@ body.modal-open-lock {
   font-weight: 600;
   color: #ffffff;
   border-bottom: none;
-  font-size: 13px;
+  font-size: 12.5px;
   white-space: nowrap;
 }
 

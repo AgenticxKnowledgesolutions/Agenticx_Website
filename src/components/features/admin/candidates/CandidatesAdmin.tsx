@@ -1586,44 +1586,44 @@ export default function CandidatesAdmin() {
                           </th>
                           <th>App Number</th>
                           <th>
-                            <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
-                              <span className="material-symbols-outlined" style={{ fontSize: "16px", opacity: 0.85 }}>person</span>
+                            <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                              <span className="material-symbols-outlined" style={{ fontSize: "14px", opacity: 0.85 }}>person</span>
                               Full Name
                             </span>
                           </th>
                           <th>
-                            <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
-                              <span className="material-symbols-outlined" style={{ fontSize: "16px", opacity: 0.85 }}>school</span>
+                            <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                              <span className="material-symbols-outlined" style={{ fontSize: "14px", opacity: 0.85 }}>school</span>
                               Course
                             </span>
                           </th>
                           <th>
-                            <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
-                              <span className="material-symbols-outlined" style={{ fontSize: "16px", opacity: 0.85 }}>layers</span>
+                            <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                              <span className="material-symbols-outlined" style={{ fontSize: "14px", opacity: 0.85 }}>layers</span>
                               Program
                             </span>
                           </th>
                           <th>
-                            <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
-                              <span className="material-symbols-outlined" style={{ fontSize: "16px", opacity: 0.85 }}>monitoring</span>
+                            <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                              <span className="material-symbols-outlined" style={{ fontSize: "14px", opacity: 0.85 }}>monitoring</span>
                               Status
                             </span>
                           </th>
                           <th>
-                            <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
-                              <span className="material-symbols-outlined" style={{ fontSize: "16px", opacity: 0.85 }}>description</span>
+                            <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                              <span className="material-symbols-outlined" style={{ fontSize: "14px", opacity: 0.85 }}>description</span>
                               Documents
                             </span>
                           </th>
                           <th>
-                            <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
-                              <span className="material-symbols-outlined" style={{ fontSize: "16px", opacity: 0.85 }}>language</span>
+                            <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                              <span className="material-symbols-outlined" style={{ fontSize: "14px", opacity: 0.85 }}>language</span>
                               Source
                             </span>
                           </th>
                           <th>
-                            <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
-                              <span className="material-symbols-outlined" style={{ fontSize: "16px", opacity: 0.85 }}>calendar_today</span>
+                            <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                              <span className="material-symbols-outlined" style={{ fontSize: "14px", opacity: 0.85 }}>calendar_today</span>
                               Created
                             </span>
                           </th>
@@ -1650,7 +1650,7 @@ export default function CandidatesAdmin() {
                                   style={{ cursor: "pointer", width: "16px", height: "16px" }}
                                 />
                               </td>
-                              <td style={{ fontWeight: "600", color: "#3b82f6", whiteSpace: "nowrap" }}>
+                              <td style={{ fontWeight: "600", color: "#3b82f6", whiteSpace: "nowrap", fontSize: "12.5px" }}>
                                 <div>
                                   <div>{c.applicationNumber}</div>
 
@@ -1670,11 +1670,11 @@ export default function CandidatesAdmin() {
                                 </div>
                               </td>
                               <td>
-                                <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                                <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                                   <div
                                     style={{
-                                      width: "34px",
-                                      height: "34px",
+                                      width: "30px",
+                                      height: "30px",
                                       borderRadius: "50%",
                                       background: [
                                         "rgba(59, 130, 246, 0.14)",
@@ -1694,21 +1694,21 @@ export default function CandidatesAdmin() {
                                       alignItems: "center",
                                       justifyContent: "center",
                                       fontWeight: "700",
-                                      fontSize: "13px",
+                                      fontSize: "12px",
                                       flexShrink: 0,
                                     }}
                                   >
                                     {(c.fullName || "?").trim().charAt(0).toUpperCase()}
                                   </div>
-                                  <div>
-                                    <div style={{ fontWeight: "600", color: "#0f172a" }}>{c.fullName}</div>
-                                    <div style={{ fontSize: "12px", color: "#64748b", display: "flex", flexDirection: "column", gap: "1px", marginTop: "2px" }}>
+                                  <div style={{ minWidth: 0 }}>
+                                    <div style={{ fontWeight: "600", color: "#0f172a", fontSize: "13px" }}>{c.fullName}</div>
+                                    <div style={{ fontSize: "11.5px", color: "#64748b", display: "flex", flexDirection: "column", gap: "1px", marginTop: "2px" }}>
                                       <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
-                                        <span className="material-symbols-outlined" style={{ fontSize: "13px" }}>mail</span>
+                                        <span className="material-symbols-outlined" style={{ fontSize: "12px" }}>mail</span>
                                         {c.email}
                                       </span>
                                       <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
-                                        <span className="material-symbols-outlined" style={{ fontSize: "13px" }}>call</span>
+                                        <span className="material-symbols-outlined" style={{ fontSize: "12px" }}>call</span>
                                         {c.phone}
                                       </span>
                                     </div>
@@ -1717,34 +1717,40 @@ export default function CandidatesAdmin() {
                               </td>
                               <td>
                                 <span
+                                  title={c.courseApplied || "—"}
                                   style={{
                                     display: "inline-flex",
                                     alignItems: "center",
-                                    gap: "5px",
-                                    padding: "4px 10px",
+                                    gap: "4px",
+                                    padding: "3px 8px",
                                     background: "rgba(139, 92, 246, 0.1)",
                                     border: "1px solid rgba(139, 92, 246, 0.22)",
                                     borderRadius: "999px",
-                                    fontSize: "12px",
+                                    fontSize: "11.5px",
                                     fontWeight: "500",
                                     color: "#6d28d9",
                                     whiteSpace: "nowrap",
+                                    maxWidth: "155px",
+                                    overflow: "hidden",
+                                    textOverflow: "ellipsis",
                                   }}>
-                                  <span className="material-symbols-outlined" style={{ fontSize: "14px" }}>school</span>
-                                  {c.courseApplied || "—"}
+                                  <span className="material-symbols-outlined" style={{ fontSize: "13px", flexShrink: 0 }}>school</span>
+                                  <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{c.courseApplied || "—"}</span>
                                 </span>
                               </td>
-                              <td style={{ fontWeight: "500", color: "#334155", whiteSpace: "nowrap" }}>{c.programType || "-"}</td>
+                              <td style={{ fontWeight: "500", color: "#334155", whiteSpace: "nowrap", fontSize: "12.5px" }}>{c.programType || "-"}</td>
                               <td>
                                 <span style={{
                                   ...styles.badgeStatus,
                                   ...getStatusBadgeStyle(c.applicationStatus),
+                                  padding: "3px 8px",
+                                  fontSize: "11.5px",
                                   display: "inline-flex",
                                   alignItems: "center",
-                                  gap: "5px",
+                                  gap: "4px",
                                   whiteSpace: "nowrap",
                                 }}>
-                                  <span className="material-symbols-outlined" style={{ fontSize: "14px" }}>
+                                  <span className="material-symbols-outlined" style={{ fontSize: "13px" }}>
                                     {(c.applicationStatus || "").toLowerCase() === "completed" || (c.applicationStatus || "").toLowerCase() === "approved"
                                       ? "check_circle"
                                       : (c.applicationStatus || "").toLowerCase() === "submitted"
@@ -1758,22 +1764,24 @@ export default function CandidatesAdmin() {
                                 <span style={{
                                   ...styles.badgeDoc,
                                   ...getDocBadgeStyle(c.documentStatus),
+                                  padding: "3px 8px",
+                                  fontSize: "11.5px",
                                   display: "inline-flex",
                                   alignItems: "center",
-                                  gap: "5px",
+                                  gap: "4px",
                                   whiteSpace: "nowrap",
                                 }}>
-                                  <span className="material-symbols-outlined" style={{ fontSize: "14px" }}>description</span>
+                                  <span className="material-symbols-outlined" style={{ fontSize: "13px" }}>description</span>
                                   {c.documentStatus}
                                 </span>
                               </td>
                               <td>
-                                <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", color: "#334155", whiteSpace: "nowrap" }}>
-                                  <span className="material-symbols-outlined" style={{ fontSize: "15px", color: "#475569" }}>language</span>
+                                <span style={{ display: "inline-flex", alignItems: "center", gap: "4px", color: "#334155", whiteSpace: "nowrap", fontSize: "12.5px" }}>
+                                  <span className="material-symbols-outlined" style={{ fontSize: "14px", color: "#475569" }}>language</span>
                                   {c.candidateSource}
                                 </span>
                               </td>
-                              <td style={{ whiteSpace: "nowrap", color: "#334155" }}>{new Date(c.createdAt).toLocaleDateString()}</td>
+                              <td style={{ whiteSpace: "nowrap", color: "#334155", fontSize: "12.5px" }}>{new Date(c.createdAt).toLocaleDateString()}</td>
                             </tr>
                           );
                         })}
