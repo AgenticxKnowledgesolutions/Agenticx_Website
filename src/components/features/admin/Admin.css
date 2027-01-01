@@ -1495,20 +1495,21 @@ body.modal-open-lock {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: rgba(59, 130, 246, 0.1);
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  color: #3b82f6;
+  background: #0052fe;
+  border: 1px solid #0052fe;
+  color: #ffffff;
   padding: 6px 12px;
   border-radius: 6px;
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .doc-upload-label:hover {
-  background: #3b82f6;
-  color: white;
+  background: #003ec4;
+  border-color: #003ec4;
+  color: #ffffff;
 }
 
 /* Timeline Components */

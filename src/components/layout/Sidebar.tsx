@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '@/store/useAuthStore';
+import logoImg from '@/assets/images/logo/AgenticX-removebg-preview.png';
 
 interface SidebarProps {
   isOpen: boolean;
@@ -35,7 +36,10 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
       {/* Sidebar aside */}
       <aside className={`admin-sidebar ${isOpen ? 'open' : ''}`}>
         <div className="admin-sidebar-header">
-          <div className="admin-logo">AgenticX Admin</div>
+          <div className="admin-logo" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <img src={logoImg} alt="AgenticX Logo" style={{ height: '32px', width: 'auto', objectFit: 'contain' }} />
+            <span>AgenticX Admin</span>
+          </div>
           <button className="admin-close-btn" onClick={onClose}>
             <span className="material-symbols-outlined">close</span>
           </button>

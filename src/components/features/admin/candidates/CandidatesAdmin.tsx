@@ -2506,9 +2506,9 @@ export default function CandidatesAdmin() {
                                         onClick={() => handleRegenerateSingle(selectedCandidate.id)}
                                         disabled={isRegenerating}
                                         style={{
-                                          background: "rgba(59, 130, 246, 0.1)",
-                                          border: "1px solid rgba(59, 130, 246, 0.2)",
-                                          color: "#3b82f6",
+                                          background: "#0052fe",
+                                          border: "1px solid #0052fe",
+                                          color: "#ffffff",
                                           cursor: isRegenerating ? "not-allowed" : "pointer"
                                         }}
                                       >
@@ -2525,15 +2525,15 @@ export default function CandidatesAdmin() {
                                         style={
                                           hasDoc
                                             ? {
-                                                background: "rgba(59, 130, 246, 0.1)",
-                                                border: "1px solid rgba(59, 130, 246, 0.2)",
-                                                color: "#3b82f6",
+                                                background: "#0052fe",
+                                                border: "1px solid #0052fe",
+                                                color: "#ffffff",
                                                 cursor: "pointer"
                                               }
                                             : {
-                                                background: "rgba(16, 185, 129, 0.12)",
-                                                border: "1px solid rgba(16, 185, 129, 0.3)",
-                                                color: "#10b981",
+                                                background: "#059669",
+                                                border: "1px solid #059669",
+                                                color: "#ffffff",
                                                 cursor: "pointer"
                                               }
                                         }
@@ -2547,9 +2547,9 @@ export default function CandidatesAdmin() {
                                           onClick={handleDeleteConfirmationLetter}
                                           disabled={actionLoading || isGeneratingConfirmation || isDeletingConfirmation}
                                           style={{
-                                            background: "rgba(239, 68, 68, 0.12)",
-                                            border: "1px solid rgba(239, 68, 68, 0.3)",
-                                            color: "#ef4444",
+                                            background: "#dc2626",
+                                            border: "1px solid #dc2626",
+                                            color: "#ffffff",
                                             cursor: isDeletingConfirmation ? "not-allowed" : "pointer"
                                           }}
                                         >
@@ -2910,7 +2910,8 @@ export default function CandidatesAdmin() {
                                   style={{
                                     ...styles.actionBtn,
                                     width: "100%",
-                                    opacity: isDisabled ? 0.5 : 1,
+                                    background: isDisabled ? "#cbd5e1" : "#0052fe",
+                                    color: isDisabled ? "#475569" : "#ffffff",
                                     cursor: isDisabled ? "not-allowed" : "pointer"
                                   }}
                                 >
@@ -2925,9 +2926,9 @@ export default function CandidatesAdmin() {
                           onClick={handleSoftDelete}
                           disabled={isDeleting}
                           style={{
-                            background: "rgba(239, 68, 68, 0.08)",
-                            border: "1px solid rgba(239, 68, 68, 0.2)",
-                            color: "#ef4444",
+                            background: "#dc2626",
+                            border: "none",
+                            color: "#ffffff",
                             padding: "10px",
                             borderRadius: "8px",
                             cursor: isDeleting ? "not-allowed" : "pointer",
@@ -2946,9 +2947,9 @@ export default function CandidatesAdmin() {
                             onClick={() => handleRegenerateSingle(selectedCandidate.id)}
                             disabled={isRegenerating}
                             style={{
-                              background: "rgba(59, 130, 246, 0.08)",
-                              border: "1px solid rgba(59, 130, 246, 0.2)",
-                              color: "#3b82f6",
+                              background: "#0052fe",
+                              border: "none",
+                              color: "#ffffff",
                               padding: "10px",
                               borderRadius: "8px",
                               cursor: isRegenerating ? "not-allowed" : "pointer",
